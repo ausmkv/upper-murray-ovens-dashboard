@@ -245,7 +245,7 @@ def fetch_wmis_height_history(site_id, days=7):
     """Fetch live 7-day 2-hourly river height history (m) directly from WMIS TELEM."""
     now_dt = datetime.now(timezone.utc) + timedelta(hours=11)  # AEDT approx
     start_str = (now_dt - timedelta(days=days)).strftime("%Y%m%d%H%M%S")
-    end_str = (now_dt + timedelta(hours=2)).strftime("%Y%m%d%H%M%S")
+    end_str = now_dt.strftime("%Y%m%d%H%M%S")
     payload = {
         "function": "get_ts_traces",
         "version": "2",
@@ -269,7 +269,7 @@ def fetch_wmis_height_history(site_id, days=7):
             for p in traces[0]["trace"]:
                 v = p.get("v")
                 t = str(p.get("t", ""))
-                if v not in (None, "") and len(t) >= 12:
+                if v not in (None, "") and float(v) > 0 and int(p.get("q", 0)) < 200 and len(t) >= 12:
                     ts = f"{t[0:4]}-{t[4:6]}-{t[6:8]} {t[8:10]}:{t[10:12]}"
                     pts.append({"t": ts, "h": round(float(v), 2)})
             return pts
