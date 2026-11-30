@@ -37,6 +37,7 @@ FLOW_GAUGES = [
     {"id": "abbeyard", "wmis": "403222", "bom": "403222", "name": "Buffalo @ Abbeyard", "arm": "ovens"},
     {"id": "buffalo_ds", "wmis": "403220", "bom": "403220", "name": "Buffalo @ Buffalo", "arm": "ovens"},
     {"id": "cheshunt", "wmis": "403227", "bom": "403227", "name": "King @ Cheshunt", "arm": "ovens"},
+    {"id": "myrtleford", "wmis": "403210", "bom": "403210", "name": "Ovens @ Myrtleford", "arm": "ovens"},
     {"id": "rocky_point", "wmis": "403230", "bom": "403230", "name": "Ovens @ Rocky Point", "arm": "ovens"},
     {"id": "docker_rd", "wmis": "403223", "bom": "403223", "name": "King @ Docker Rd", "arm": "ovens"},
     {"id": "peechelba", "wmis": "403241", "bom": "403241", "name": "Ovens @ Peechelba", "arm": "ovens"},
