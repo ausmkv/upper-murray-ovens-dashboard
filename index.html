@@ -213,6 +213,8 @@
 
             <!-- Flow Pills -->
             <g id="gauge-pills"></g>
+            <!-- Confluence Flood Height Badge -->
+            <g id="height-badges"></g>
           </svg>
         </div>
 
@@ -340,7 +342,7 @@
         <text x="${w-10}" y="16" text-anchor="end" fill="#e0f2fe" font-size="11.5" font-weight="700">${Math.round(s.percent_full)}%</text>
         <text x="10" y="72" fill="#ffffff" font-size="11" font-weight="600">${fmtGL(s.volume_ml)} / ${fmtGL(s.capacity_ml)}</text>
       `;
-      g.onclick = () => { SELECTED_ID = id; renderAllNodes(); inspectStorage(id); };
+      g.onclick = () => { SELECTED_ID = id; renderAllNodes(); renderHeights(); inspectStorage(id); };
     }
 
     function renderAllNodes() {
@@ -451,6 +453,89 @@
       });
     }
 
+    function floodStatus(h) {
+      if (h.height_m == null) return { label: "Offline", stroke: "#475569", text: "#94a3b8", badgeCls: "text-slate-400" };
+      if (h.height_m >= h.major_m) return { label: "Major Flood", stroke: "#ef4444", text: "#fca5a5", badgeCls: "text-red-400" };
+      if (h.height_m >= h.moderate_m) return { label: "Moderate Flood", stroke: "#f97316", text: "#fdba74", badgeCls: "text-orange-400" };
+      if (h.height_m >= h.minor_m) return { label: "Minor Flood", stroke: "#f59e0b", text: "#fcd34d", badgeCls: "text-amber-300" };
+      if (h.height_m >= h.minor_m - 1.0) return { label: "Elevated / Watch", stroke: "#f59e0b", text: "#fde68a", badgeCls: "text-amber-400" };
+      return { label: "Normal", stroke: "#38bdf8", text: "#e2e8f0", badgeCls: "text-emerald-400" };
+    }
+
+    function renderHeights() {
+      const container = document.getElementById("height-badges");
+      if (!container) return;
+      container.innerHTML = "";
+      const w = DATA.heights?.wangaratta;
+      if (!w) return;
+      const st = floodStatus(w);
+      const arrow = w.trend === "1" ? " ↑" : w.trend === "-1" ? " ↓" : "";
+      const txt = w.height_m != null ? `Wangaratta: ${w.height_m.toFixed(2)} m${arrow}` : "Wangaratta: Offline";
+      const pillW = Math.max(132, txt.length * 6.0 + 18);
+      const isSel = SELECTED_ID === "height:wangaratta";
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "node-card");
+      g.setAttribute("transform", `translate(${420 - pillW / 2}, 424)`);
+      if (isSel) g.setAttribute("filter", "url(#glow-selected)");
+      g.innerHTML = `
+        <rect width="${pillW}" height="24" rx="12" fill="#0f172a" stroke="${st.stroke}" stroke-width="${isSel ? 2.2 : 1.5}" />
+        <circle cx="11" cy="12" r="3.5" fill="${st.stroke}" />
+        <text x="${pillW / 2 + 5}" y="15.5" text-anchor="middle" fill="${st.text}" font-size="10.2" font-weight="700">${txt}</text>
+      `;
+      g.onclick = () => { SELECTED_ID = "height:wangaratta"; renderAllNodes(); renderHeights(); inspectHeight("wangaratta"); };
+      container.appendChild(g);
+    }
+
+    function inspectHeight(id) {
+      const h = DATA.heights?.[id];
+      if (!h) return;
+      const st = floodStatus(h);
+      const diff = h.height_m != null ? (h.height_m - h.minor_m) : null;
+      const headroom = diff == null ? "—" : (diff >= 0 ? `+${diff.toFixed(2)} m above Minor` : `${Math.abs(diff).toFixed(2)} m below Minor`);
+      const trendTxt = h.trend === "1" ? "Rising ↑" : h.trend === "-1" ? "Falling ↓" : "Steady →";
+
+      document.getElementById("insp-cat").textContent = "RIVER HEIGHT & FLOOD MONITOR";
+      document.getElementById("insp-bom-pill").textContent = `WMIS ${h.wmis} · ${(h.timestamp || "").slice(0, 16).replace("T", " ")}`;
+      document.getElementById("insp-title").textContent = h.name;
+      document.getElementById("insp-desc").textContent = `Confluence of the Ovens and King rivers. Cease-to-flow ${h.cease_to_flow_m} m; BOM Minor Flood ${h.minor_m} m.`;
+      document.getElementById("insp-vol").textContent = h.height_m != null ? `${h.height_m.toFixed(2)} m` : "—";
+      document.getElementById("insp-cap").textContent = trendTxt;
+      document.getElementById("insp-pct").textContent = st.label;
+      document.getElementById("insp-delta").textContent = headroom;
+      document.getElementById("insp-in-lbl").textContent = "Minor Flood Level";
+      document.getElementById("insp-in-val").textContent = `${h.minor_m.toFixed(2)} m`;
+      document.getElementById("insp-out-lbl").textContent = "Moderate / Major";
+      document.getElementById("insp-out-val").textContent = `${h.moderate_m.toFixed(2)} m / ${h.major_m.toFixed(2)} m`;
+
+      const hist = h.history_7d || [];
+      const labels = hist.map(p => p.t.slice(5, 16));
+      const vals = hist.map(p => p.h);
+      const minorLine = hist.map(() => h.minor_m);
+      const maxH = Math.max(h.minor_m + 0.5, ...vals, h.height_m || 0);
+      const minH = Math.min(h.cease_to_flow_m, ...vals, h.height_m || h.cease_to_flow_m);
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(document.getElementById("insp-chart"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            { label: "River Height (m)", data: vals, borderColor: st.stroke, backgroundColor: "rgba(245,158,11,0.12)", borderWidth: 2.2, pointRadius: 1.5, fill: true, tension: 0.3 },
+            { label: `Minor Flood (${h.minor_m} m)`, data: minorLine, borderColor: "#f97316", borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, fill: false }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: { legend: { display: false }, tooltip: { backgroundColor: "#0f172a", borderColor: "#334155", borderWidth: 1 } },
+          scales: {
+            x: { ticks: { color: "#64748b", font: { size: 9.5 }, maxTicksLimit: 6 }, grid: { display: false } },
+            y: { min: Math.floor(minH), max: Math.ceil(maxH * 2) / 2, ticks: { color: "#64748b", font: { size: 10 }, callback: v => `${v.toFixed(1)}m` }, grid: { color: "rgba(30,41,59,0.6)" } }
+          }
+        }
+      });
+    }
+
     function renderAll() {
       const fList = Object.values(DATA.flows || {});
       const liveFlows = fList.filter(f => f.flow_mld != null).length;
@@ -493,6 +578,7 @@
 
       renderAllNodes();
       renderFlows();
+      renderHeights();
       inspectStorage(DATA.storages[SELECTED_ID] ? SELECTED_ID : Object.keys(DATA.storages)[0]);
     }
 

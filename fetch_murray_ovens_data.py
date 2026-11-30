@@ -44,6 +44,19 @@ FLOW_GAUGES = [
     {"id": "peechelba", "wmis": "403241", "bom": "403241", "name": "Ovens @ Peechelba", "arm": "ovens"},
 ]
 
+HEIGHT_GAUGES = [
+    {
+        "id": "wangaratta",
+        "wmis": "403200",
+        "bom": "403200",
+        "name": "Ovens @ Wangaratta",
+        "cease_to_flow_m": 7.15,
+        "minor_m": 11.90,
+        "moderate_m": 12.40,
+        "major_m": 12.70,
+    },
+]
+
 
 def fetch_wmis_flows(site_ids):
     """Batch query Victoria WMIS TELEM for latest ML/day flows."""
@@ -194,6 +207,71 @@ def fetch_bom_storage(storage_cfg):
     }
 
 
+def fetch_wmis_heights(site_ids):
+    """Batch query Victoria WMIS TELEM for latest river height (m) and trend."""
+    payload = {
+        "function": "get_latest_ts_values",
+        "version": "2",
+        "params": {
+            "site_list": ",".join(site_ids),
+            "datasource": "TELEM",
+            "trace_list": [{"varfrom": "100.00", "varto": "100.00"}],
+        },
+    }
+    results = {}
+    try:
+        r = requests.post(WMIS_URL, data=json.dumps(payload), headers={"Content-Type": "application/json"}, timeout=30)
+        ret = r.json().get("return", {})
+        if isinstance(ret, dict):
+            for site, traces in ret.items():
+                if not isinstance(traces, list) or not traces:
+                    continue
+                vals = traces[0].get("values") or []
+                if vals and vals[0].get("v") not in (None, ""):
+                    raw_t = str(vals[0].get("time", ""))
+                    ts = f"{raw_t[0:4]}-{raw_t[4:6]}-{raw_t[6:8]}T{raw_t[8:10]}:{raw_t[10:12]}:00" if len(raw_t) >= 12 else raw_t
+                    results[str(site)] = {
+                        "height_m": round(float(vals[0]["v"]), 2),
+                        "trend": str(vals[0].get("trend", "0")),
+                        "timestamp": ts,
+                        "source": "WMIS TELEM",
+                    }
+    except Exception as e:
+        print(f"[WARN] WMIS height error: {e}", file=sys.stderr)
+    return results
+
+
+def fetch_bom_height_history(station_no, days=7):
+    """Fetch 7-day river height history (m) from BOM KISTERS Water Course Level."""
+    try:
+        ts_rows = requests.get(BOM_URL, params={
+            "service": "kisters", "type": "queryServices", "request": "getTimeseriesList",
+            "datasource": "0", "format": "json", "station_no": station_no,
+            "parametertype_name": "Water Course Level",
+            "returnfields": "ts_id,ts_name",
+        }, timeout=25).json()
+        if len(ts_rows) < 2:
+            return []
+        candidates = sorted(
+            ts_rows[1:],
+            key=lambda r: (0 if "AsStored" in r[1] else 1 if "DailyMean" in r[1] else 2)
+        )
+        start = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+        for ts_id, _ in candidates[:4]:
+            vals = requests.get(BOM_URL, params={
+                "service": "kisters", "type": "queryServices", "request": "getTimeseriesValues",
+                "datasource": "0", "format": "json", "ts_id": ts_id, "from": start,
+            }, timeout=25).json()
+            pts = vals[0].get("data", []) if vals else []
+            valid = [{"t": p[0][:16].replace("T", " "), "h": round(float(p[1]), 2)} for p in pts if len(p) >= 2 and p[1] is not None]
+            if valid:
+                step = max(1, len(valid) // 48)
+                return valid[::step] + ([valid[-1]] if valid[-1] != valid[::step][-1] else [])
+    except Exception as e:
+        print(f"[WARN] BOM height history failed for {station_no}: {e}", file=sys.stderr)
+    return []
+
+
 def main():
     print("Fetching WMIS TELEM hourly flows...")
     wmis_map = fetch_wmis_flows([g["wmis"] for g in FLOW_GAUGES])
@@ -225,10 +303,28 @@ def main():
         else:
             print(f"  [STOR] {s['name']:<22} | OFFLINE")
 
+    print("\nFetching WMIS river heights & 7-day flood history...")
+    h_map = fetch_wmis_heights([h["wmis"] for h in HEIGHT_GAUGES])
+    heights = {}
+    for h in HEIGHT_GAUGES:
+        rec = h_map.get(h["wmis"])
+        hist = fetch_bom_height_history(h["bom"], days=7)
+        cur_h = rec["height_m"] if rec else (hist[-1]["h"] if hist else None)
+        heights[h["id"]] = {
+            **h,
+            "height_m": cur_h,
+            "trend": rec["trend"] if rec else "0",
+            "timestamp": rec["timestamp"] if rec else (hist[-1]["t"] if hist else None),
+            "source": rec["source"] if rec else "BOM KISTERS",
+            "history_7d": hist,
+        }
+        print(f"  [HGHT] {h['name']:<22} | {cur_h if cur_h is not None else 'OFFLINE'} m (Minor: {h['minor_m']} m)")
+
     output = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "storages": storages,
         "flows": flows,
+        "heights": heights,
     }
     OUT_FILE.write_text(json.dumps(output, indent=2), encoding="utf-8")
     print(f"\nSaved -> {OUT_FILE}")
