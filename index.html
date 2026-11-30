@@ -515,7 +515,9 @@
       const pctEl = document.getElementById("insp-pct");
       pctEl.className = `text-base font-bold ${st.badgeCls} mt-0.5`;
       pctEl.textContent = st.label;
-      document.getElementById("insp-delta").textContent = headroom;
+      const deltaEl = document.getElementById("insp-delta");
+      deltaEl.className = `text-[11px] ${st.badgeCls} opacity-80 mt-0.5`;
+      deltaEl.textContent = headroom;
       document.getElementById("insp-in-lbl").textContent = "Minor Flood Level";
       const inEl = document.getElementById("insp-in-val");
       inEl.className = "text-sm font-bold text-amber-400 mt-0.5";

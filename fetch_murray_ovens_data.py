@@ -243,7 +243,7 @@ def fetch_wmis_heights(site_ids):
 
 def fetch_wmis_height_history(site_id, days=7):
     """Fetch live 7-day 2-hourly river height history (m) directly from WMIS TELEM."""
-    now_dt = datetime.now(timezone.utc) + timedelta(hours=11)  # AEDT approx
+    now_dt = (datetime.now(timezone.utc) + timedelta(hours=11)).replace(minute=0, second=0, microsecond=0)
     start_str = (now_dt - timedelta(days=days)).strftime("%Y%m%d%H%M%S")
     end_str = now_dt.strftime("%Y%m%d%H%M%S")
     payload = {
@@ -256,7 +256,7 @@ def fetch_wmis_height_history(site_id, days=7):
             "varto": "100.00",
             "start_time": start_str,
             "end_time": end_str,
-            "data_type": "mean",
+            "data_type": "point",
             "interval": "hour",
             "multiplier": "2",
         },
@@ -347,11 +347,25 @@ def main():
         rec = h_map.get(h["wmis"])
         hist = fetch_wmis_height_history(h["wmis"], days=7) or fetch_bom_height_history(h["bom"], days=7)
         cur_h = rec["height_m"] if rec else (hist[-1]["h"] if hist else None)
+        cur_ts = rec["timestamp"] if rec else (hist[-1]["t"] if hist else None)
+        if cur_h is not None and cur_ts:
+            cur_t_fmt = cur_ts[:16].replace("T", " ")
+            if not hist or cur_t_fmt > hist[-1]["t"]:
+                hist.append({"t": cur_t_fmt, "h": round(cur_h, 2)})
+            elif cur_t_fmt == hist[-1]["t"]:
+                hist[-1]["h"] = round(cur_h, 2)
+        calc_trend = "0"
+        if len(hist) >= 2:
+            diff = hist[-1]["h"] - hist[-2]["h"]
+            if diff >= 0.01:
+                calc_trend = "+1"
+            elif diff <= -0.01:
+                calc_trend = "-1"
         heights[h["id"]] = {
             **h,
             "height_m": cur_h,
-            "trend": rec["trend"] if rec else "0",
-            "timestamp": rec["timestamp"] if rec else (hist[-1]["t"] if hist else None),
+            "trend": calc_trend,
+            "timestamp": cur_ts,
             "source": rec["source"] if rec else "BOM KISTERS",
             "history_7d": hist,
         }
