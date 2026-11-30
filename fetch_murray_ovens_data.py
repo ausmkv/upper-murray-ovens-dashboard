@@ -135,20 +135,50 @@ def fetch_bom_storage(storage_cfg):
     cap = storage_cfg["capacity_ml"]
     pct = round((latest_ml / cap) * 100, 1) if cap else 0.0
 
-    # Monthly averages for current vs prior 12 months
+    # 7-day delta (% full and net ML/day)
+    latest_dt = datetime.fromisoformat(latest_ts[:10])
+    target_7d = (latest_dt - timedelta(days=7)).strftime("%Y-%m-%d")
+    prior_7d = [v for ts_str, v in valid if ts_str[:10] <= target_7d]
+    if prior_7d and cap:
+        prev_ml = prior_7d[-1]
+        delta_7d_pct = round(((latest_ml - prev_ml) / cap) * 100, 1)
+        net_7d_mld = round((latest_ml - prev_ml) / 7.0, 1)
+    else:
+        delta_7d_pct, net_7d_mld = None, None
+
+    # Monthly averages (% full) for rolling 12-month Current vs Prior Year
     monthly = {}
     for ts_str, v in valid:
         ym = ts_str[:7]
         monthly.setdefault(ym, []).append(v)
-    history = [{"month": ym, "volume_ml": round(sum(vs) / len(vs), 1)} for ym, vs in sorted(monthly.items())]
+    monthly_pct = {ym: round((sum(vs) / len(vs) / cap) * 100, 1) if cap else 0.0 for ym, vs in monthly.items()}
+
+    trend_12m = []
+    cur_y, cur_m = latest_dt.year, latest_dt.month
+    for offset in range(11, -1, -1):
+        m = cur_m - offset
+        y = cur_y
+        while m <= 0:
+            m += 12
+            y -= 1
+        ym_cur = f"{y:04d}-{m:02d}"
+        ym_prev = f"{y - 1:04d}-{m:02d}"
+        label = datetime(y, m, 1).strftime("%b")
+        trend_12m.append({
+            "label": label,
+            "current_pct": monthly_pct.get(ym_cur),
+            "prior_pct": monthly_pct.get(ym_prev),
+        })
 
     return {
         **storage_cfg,
         "volume_ml": round(latest_ml, 1),
         "percent_full": pct,
+        "delta_7d_pct": delta_7d_pct,
+        "net_7d_mld": net_7d_mld,
         "timestamp": latest_ts,
         "ts_name": chosen[1],
-        "history": history[-24:],
+        "trend_12m": trend_12m,
     }
 
 

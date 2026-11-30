@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-30T10:30:57.895467+00:00",
+  "generated_utc": "2026-11-30T11:22:10.306608+00:00",
   "storages": {
     "dartmouth": {
       "id": "dartmouth",
@@ -10,104 +10,70 @@
       "arm": "murray",
       "volume_ml": 3092513.8,
       "percent_full": 80.2,
+      "delta_7d_pct": 0.7,
+      "net_7d_mld": 3615.0,
       "timestamp": "2026-11-29T13:00:00.000+10:00",
       "ts_name": "Harmonised.Provisionalbest.AsStored.1",
-      "history": [
+      "trend_12m": [
         {
-          "month": "2024-12",
-          "volume_ml": 3423686.3
+          "label": "Dec",
+          "current_pct": 73.5,
+          "prior_pct": 88.8
         },
         {
-          "month": "2025-01",
-          "volume_ml": 3399356.4
+          "label": "Jan",
+          "current_pct": 72.2,
+          "prior_pct": 88.2
         },
         {
-          "month": "2025-02",
-          "volume_ml": 3338649.1
+          "label": "Feb",
+          "current_pct": 68.8,
+          "prior_pct": 86.6
         },
         {
-          "month": "2025-03",
-          "volume_ml": 3231240.1
+          "label": "Mar",
+          "current_pct": 65.1,
+          "prior_pct": 83.8
         },
         {
-          "month": "2025-04",
-          "volume_ml": 3036691.6
+          "label": "Apr",
+          "current_pct": 64.8,
+          "prior_pct": 78.8
         },
         {
-          "month": "2025-05",
-          "volume_ml": 2868350.2
+          "label": "May",
+          "current_pct": 65.1,
+          "prior_pct": 74.4
         },
         {
-          "month": "2025-06",
-          "volume_ml": 2660707.6
+          "label": "Jun",
+          "current_pct": 66.4,
+          "prior_pct": 69.0
         },
         {
-          "month": "2025-07",
-          "volume_ml": 2576176.6
+          "label": "Jul",
+          "current_pct": 69.7,
+          "prior_pct": 66.8
         },
         {
-          "month": "2025-08",
-          "volume_ml": 2616528.8
+          "label": "Aug",
+          "current_pct": 72.6,
+          "prior_pct": 67.9
         },
         {
-          "month": "2025-09",
-          "volume_ml": 2710124.3
+          "label": "Sep",
+          "current_pct": 76.4,
+          "prior_pct": 70.3
         },
         {
-          "month": "2025-10",
-          "volume_ml": 2784243.8
+          "label": "Oct",
+          "current_pct": 78.4,
+          "prior_pct": 72.2
         },
         {
-          "month": "2025-11",
-          "volume_ml": 2829086.5
-        },
-        {
-          "month": "2025-12",
-          "volume_ml": 2832388.9
-        },
-        {
-          "month": "2026-01",
-          "volume_ml": 2784828.5
-        },
-        {
-          "month": "2026-02",
-          "volume_ml": 2654509.1
-        },
-        {
-          "month": "2026-03",
-          "volume_ml": 2509351.2
-        },
-        {
-          "month": "2026-04",
-          "volume_ml": 2498141.4
-        },
-        {
-          "month": "2026-05",
-          "volume_ml": 2511437.0
-        },
-        {
-          "month": "2026-06",
-          "volume_ml": 2559043.7
-        },
-        {
-          "month": "2026-07",
-          "volume_ml": 2688152.2
-        },
-        {
-          "month": "2026-08",
-          "volume_ml": 2800908.8
-        },
-        {
-          "month": "2026-09",
-          "volume_ml": 2944382.3
-        },
-        {
-          "month": "2026-10",
-          "volume_ml": 3022573.1
-        },
-        {
-          "month": "2026-11",
-          "volume_ml": 3060466.3
+          "label": "Nov",
+          "current_pct": 79.4,
+          "prior_pct": 73.4
         }
       ]
     },
@@ -120,104 +86,70 @@
       "arm": "murray",
       "volume_ml": 2485054.0,
       "percent_full": 82.7,
+      "delta_7d_pct": 1.0,
+      "net_7d_mld": 4325.1,
       "timestamp": "2026-11-29T08:00:01.000+10:00",
       "ts_name": "ObsPOR.Merged.AsStored.1",
-      "history": [
+      "trend_12m": [
         {
-          "month": "2024-12",
-          "volume_ml": 1764630.2
+          "label": "Dec",
+          "current_pct": 40.5,
+          "prior_pct": 58.7
         },
         {
-          "month": "2025-01",
-          "volume_ml": 1456430.6
+          "label": "Jan",
+          "current_pct": 32.7,
+          "prior_pct": 48.5
         },
         {
-          "month": "2025-02",
-          "volume_ml": 1157095.0
+          "label": "Feb",
+          "current_pct": 26.4,
+          "prior_pct": 38.5
         },
         {
-          "month": "2025-03",
-          "volume_ml": 857091.1
+          "label": "Mar",
+          "current_pct": 26.8,
+          "prior_pct": 28.5
         },
         {
-          "month": "2025-04",
-          "volume_ml": 720601.9
+          "label": "Apr",
+          "current_pct": 24.7,
+          "prior_pct": 24.0
         },
         {
-          "month": "2025-05",
-          "volume_ml": 712165.0
+          "label": "May",
+          "current_pct": 22.5,
+          "prior_pct": 23.7
         },
         {
-          "month": "2025-06",
-          "volume_ml": 1000535.9
+          "label": "Jun",
+          "current_pct": 29.8,
+          "prior_pct": 33.3
         },
         {
-          "month": "2025-07",
-          "volume_ml": 1269342.8
+          "label": "Jul",
+          "current_pct": 47.7,
+          "prior_pct": 42.2
         },
         {
-          "month": "2025-08",
-          "volume_ml": 1528922.0
+          "label": "Aug",
+          "current_pct": 66.2,
+          "prior_pct": 50.9
         },
         {
-          "month": "2025-09",
-          "volume_ml": 1685731.7
+          "label": "Sep",
+          "current_pct": 83.7,
+          "prior_pct": 56.1
         },
         {
-          "month": "2025-10",
-          "volume_ml": 1561256.4
+          "label": "Oct",
+          "current_pct": 87.1,
+          "prior_pct": 52.0
         },
         {
-          "month": "2025-11",
-          "volume_ml": 1405965.5
-        },
-        {
-          "month": "2025-12",
-          "volume_ml": 1215701.8
-        },
-        {
-          "month": "2026-01",
-          "volume_ml": 981696.2
-        },
-        {
-          "month": "2026-02",
-          "volume_ml": 793177.5
-        },
-        {
-          "month": "2026-03",
-          "volume_ml": 805066.4
-        },
-        {
-          "month": "2026-04",
-          "volume_ml": 741327.8
-        },
-        {
-          "month": "2026-05",
-          "volume_ml": 675500.0
-        },
-        {
-          "month": "2026-06",
-          "volume_ml": 895112.4
-        },
-        {
-          "month": "2026-07",
-          "volume_ml": 1433472.5
-        },
-        {
-          "month": "2026-08",
-          "volume_ml": 1990646.0
-        },
-        {
-          "month": "2026-09",
-          "volume_ml": 2514421.2
-        },
-        {
-          "month": "2026-10",
-          "volume_ml": 2616573.8
-        },
-        {
-          "month": "2026-11",
-          "volume_ml": 2492337.0
+          "label": "Nov",
+          "current_pct": 82.9,
+          "prior_pct": 46.8
         }
       ]
     },
@@ -230,104 +162,70 @@
       "arm": "murray",
       "volume_ml": 116486.8,
       "percent_full": 99.1,
+      "delta_7d_pct": 3.5,
+      "net_7d_mld": 581.3,
       "timestamp": "2026-11-29T14:30:05.000+10:00",
       "ts_name": "PR02QaQc.Merged.AsStored.1",
-      "history": [
+      "trend_12m": [
         {
-          "month": "2024-12",
-          "volume_ml": 111836.7
+          "label": "Dec",
+          "current_pct": 95.4,
+          "prior_pct": 95.2
         },
         {
-          "month": "2025-01",
-          "volume_ml": 113221.5
+          "label": "Jan",
+          "current_pct": 96.9,
+          "prior_pct": 96.4
         },
         {
-          "month": "2025-02",
-          "volume_ml": 112564.6
+          "label": "Feb",
+          "current_pct": 95.3,
+          "prior_pct": 95.8
         },
         {
-          "month": "2025-03",
-          "volume_ml": 112527.2
+          "label": "Mar",
+          "current_pct": 96.4,
+          "prior_pct": 95.8
         },
         {
-          "month": "2025-04",
-          "volume_ml": 110612.2
+          "label": "Apr",
+          "current_pct": 94.0,
+          "prior_pct": 94.1
         },
         {
-          "month": "2025-05",
-          "volume_ml": 109258.4
+          "label": "May",
+          "current_pct": 94.6,
+          "prior_pct": 93.0
         },
         {
-          "month": "2025-06",
-          "volume_ml": 109053.0
+          "label": "Jun",
+          "current_pct": 95.2,
+          "prior_pct": 92.8
         },
         {
-          "month": "2025-07",
-          "volume_ml": 110481.2
+          "label": "Jul",
+          "current_pct": 93.8,
+          "prior_pct": 94.0
         },
         {
-          "month": "2025-08",
-          "volume_ml": 109147.9
+          "label": "Aug",
+          "current_pct": 93.9,
+          "prior_pct": 92.9
         },
         {
-          "month": "2025-09",
-          "volume_ml": 111738.8
+          "label": "Sep",
+          "current_pct": 93.3,
+          "prior_pct": 95.1
         },
         {
-          "month": "2025-10",
-          "volume_ml": 111744.6
+          "label": "Oct",
+          "current_pct": 93.0,
+          "prior_pct": 95.1
         },
         {
-          "month": "2025-11",
-          "volume_ml": 110370.8
-        },
-        {
-          "month": "2025-12",
-          "volume_ml": 112082.9
-        },
-        {
-          "month": "2026-01",
-          "volume_ml": 113808.8
-        },
-        {
-          "month": "2026-02",
-          "volume_ml": 111991.5
-        },
-        {
-          "month": "2026-03",
-          "volume_ml": 113301.3
-        },
-        {
-          "month": "2026-04",
-          "volume_ml": 110438.7
-        },
-        {
-          "month": "2026-05",
-          "volume_ml": 111104.8
-        },
-        {
-          "month": "2026-06",
-          "volume_ml": 111896.6
-        },
-        {
-          "month": "2026-07",
-          "volume_ml": 110214.4
-        },
-        {
-          "month": "2026-08",
-          "volume_ml": 110341.6
-        },
-        {
-          "month": "2026-09",
-          "volume_ml": 109658.5
-        },
-        {
-          "month": "2026-10",
-          "volume_ml": 109290.8
-        },
-        {
-          "month": "2026-11",
-          "volume_ml": 112074.0
+          "label": "Nov",
+          "current_pct": 95.4,
+          "prior_pct": 93.9
         }
       ]
     },
@@ -340,104 +238,70 @@
       "arm": "ovens",
       "volume_ml": 22767.2,
       "percent_full": 96.9,
+      "delta_7d_pct": -1.8,
+      "net_7d_mld": -61.3,
       "timestamp": "2026-11-28T20:30:01.000+10:00",
       "ts_name": "DMQaQc.Auto.AsStored.1",
-      "history": [
+      "trend_12m": [
         {
-          "month": "2024-12",
-          "volume_ml": 23199.2
+          "label": "Dec",
+          "current_pct": 99.1,
+          "prior_pct": 98.7
         },
         {
-          "month": "2025-01",
-          "volume_ml": 23086.3
+          "label": "Jan",
+          "current_pct": 98.7,
+          "prior_pct": 98.2
         },
         {
-          "month": "2025-02",
-          "volume_ml": 21122.3
+          "label": "Feb",
+          "current_pct": 88.7,
+          "prior_pct": 89.9
         },
         {
-          "month": "2025-03",
-          "volume_ml": 19120.2
+          "label": "Mar",
+          "current_pct": 79.9,
+          "prior_pct": 81.3
         },
         {
-          "month": "2025-04",
-          "volume_ml": 15413.3
+          "label": "Apr",
+          "current_pct": 66.1,
+          "prior_pct": 65.6
         },
         {
-          "month": "2025-05",
-          "volume_ml": 12524.6
+          "label": "May",
+          "current_pct": 56.9,
+          "prior_pct": 53.3
         },
         {
-          "month": "2025-06",
-          "volume_ml": 14139.4
+          "label": "Jun",
+          "current_pct": 61.1,
+          "prior_pct": 60.2
         },
         {
-          "month": "2025-07",
-          "volume_ml": 18755.6
+          "label": "Jul",
+          "current_pct": 66.1,
+          "prior_pct": 79.8
         },
         {
-          "month": "2025-08",
-          "volume_ml": 19069.6
+          "label": "Aug",
+          "current_pct": 65.0,
+          "prior_pct": 81.1
         },
         {
-          "month": "2025-09",
-          "volume_ml": 18666.3
+          "label": "Sep",
+          "current_pct": 69.2,
+          "prior_pct": 79.4
         },
         {
-          "month": "2025-10",
-          "volume_ml": 22321.7
+          "label": "Oct",
+          "current_pct": 96.3,
+          "prior_pct": 95.0
         },
         {
-          "month": "2025-11",
-          "volume_ml": 23253.1
-        },
-        {
-          "month": "2025-12",
-          "volume_ml": 23293.7
-        },
-        {
-          "month": "2026-01",
-          "volume_ml": 23206.3
-        },
-        {
-          "month": "2026-02",
-          "volume_ml": 20846.3
-        },
-        {
-          "month": "2026-03",
-          "volume_ml": 18782.4
-        },
-        {
-          "month": "2026-04",
-          "volume_ml": 15527.4
-        },
-        {
-          "month": "2026-05",
-          "volume_ml": 13373.0
-        },
-        {
-          "month": "2026-06",
-          "volume_ml": 14357.9
-        },
-        {
-          "month": "2026-07",
-          "volume_ml": 15547.4
-        },
-        {
-          "month": "2026-08",
-          "volume_ml": 15283.6
-        },
-        {
-          "month": "2026-09",
-          "volume_ml": 16258.6
-        },
-        {
-          "month": "2026-10",
-          "volume_ml": 22623.0
-        },
-        {
-          "month": "2026-11",
-          "volume_ml": 23164.9
+          "label": "Nov",
+          "current_pct": 98.6,
+          "prior_pct": 98.9
         }
       ]
     },
@@ -450,104 +314,70 @@
       "arm": "ovens",
       "volume_ml": 14056.0,
       "percent_full": 102.7,
+      "delta_7d_pct": 2.6,
+      "net_7d_mld": 50.0,
       "timestamp": "2026-11-29T14:25:08.000+10:00",
       "ts_name": "DMQaQc.Auto.AsStored.1",
-      "history": [
+      "trend_12m": [
         {
-          "month": "2024-12",
-          "volume_ml": 13807.0
+          "label": "Dec",
+          "current_pct": 100.1,
+          "prior_pct": 100.9
         },
         {
-          "month": "2025-01",
-          "volume_ml": 13443.6
+          "label": "Jan",
+          "current_pct": 96.4,
+          "prior_pct": 98.2
         },
         {
-          "month": "2025-02",
-          "volume_ml": 11950.8
+          "label": "Feb",
+          "current_pct": 80.1,
+          "prior_pct": 87.3
         },
         {
-          "month": "2025-03",
-          "volume_ml": 9916.7
+          "label": "Mar",
+          "current_pct": 73.4,
+          "prior_pct": 72.4
         },
         {
-          "month": "2025-04",
-          "volume_ml": 7863.3
+          "label": "Apr",
+          "current_pct": 70.9,
+          "prior_pct": 57.4
         },
         {
-          "month": "2025-05",
-          "volume_ml": 5901.8
+          "label": "May",
+          "current_pct": 85.4,
+          "prior_pct": 43.1
         },
         {
-          "month": "2025-06",
-          "volume_ml": 5539.0
+          "label": "Jun",
+          "current_pct": 101.0,
+          "prior_pct": 40.5
         },
         {
-          "month": "2025-07",
-          "volume_ml": 11490.3
+          "label": "Jul",
+          "current_pct": 102.4,
+          "prior_pct": 83.9
         },
         {
-          "month": "2025-08",
-          "volume_ml": 13740.7
+          "label": "Aug",
+          "current_pct": 102.1,
+          "prior_pct": 100.4
         },
         {
-          "month": "2025-09",
-          "volume_ml": 13757.3
+          "label": "Sep",
+          "current_pct": 100.7,
+          "prior_pct": 100.5
         },
         {
-          "month": "2025-10",
-          "volume_ml": 13673.1
+          "label": "Oct",
+          "current_pct": 99.7,
+          "prior_pct": 99.9
         },
         {
-          "month": "2025-11",
-          "volume_ml": 13641.1
-        },
-        {
-          "month": "2025-12",
-          "volume_ml": 13697.8
-        },
-        {
-          "month": "2026-01",
-          "volume_ml": 13197.8
-        },
-        {
-          "month": "2026-02",
-          "volume_ml": 10960.8
-        },
-        {
-          "month": "2026-03",
-          "volume_ml": 10051.8
-        },
-        {
-          "month": "2026-04",
-          "volume_ml": 9704.9
-        },
-        {
-          "month": "2026-05",
-          "volume_ml": 11694.4
-        },
-        {
-          "month": "2026-06",
-          "volume_ml": 13828.8
-        },
-        {
-          "month": "2026-07",
-          "volume_ml": 14012.5
-        },
-        {
-          "month": "2026-08",
-          "volume_ml": 13983.0
-        },
-        {
-          "month": "2026-09",
-          "volume_ml": 13785.0
-        },
-        {
-          "month": "2026-10",
-          "volume_ml": 13654.3
-        },
-        {
-          "month": "2026-11",
-          "volume_ml": 13689.0
+          "label": "Nov",
+          "current_pct": 100.0,
+          "prior_pct": 99.6
         }
       ]
     }

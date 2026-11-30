@@ -8,131 +8,249 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     @keyframes flowDash { to { stroke-dashoffset: -48; } }
-    .flow-line { stroke-dasharray: 8 8; animation: flowDash var(--flow-dur, 2.5s) linear infinite; }
-    .flow-offline { stroke-dasharray: 4 6; opacity: 0.45; }
+    .flow-line { stroke-dasharray: 8 8; animation: flowDash var(--flow-dur, 2.5s) linear infinite; stroke-linecap: round; }
+    .flow-offline { stroke-dasharray: 4 6; opacity: 0.4; }
     .node-card { cursor: pointer; transition: filter 0.15s ease; }
-    .node-card:hover { filter: brightness(1.15); }
+    .node-card:hover { filter: brightness(1.12); }
+    .svg-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+<body class="bg-[#060b16] text-slate-100 min-h-screen flex flex-col font-sans antialiased">
   <div class="w-full max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 py-3 flex-1 flex flex-col gap-3">
-    <!-- Compact Single-Row Header -->
-    <header class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></div>
-        <h1 class="text-base 2xl:text-lg font-semibold tracking-tight">Upper Murray &amp; Ovens Water System</h1>
-        <span class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 whitespace-nowrap">Live Telemetry</span>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-[0_0_16px_rgba(56,189,248,0.45)]">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.25C12 3.25 6 10.1 6 14.5a6 6 0 0012 0C18 10.1 12 3.25 12 3.25z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="text-lg 2xl:text-xl font-bold tracking-tight text-white">Upper Murray &amp; Ovens System</h1>
+            <span id="hdr-live-pill" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 whitespace-nowrap">
+              • BOM/WMIS Live Flows + Storages
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Dartmouth, Hume, Lake Mulwala, Buffalo &amp; William Hovell Catchment</p>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-4 text-xs text-slate-300">
-        <div class="flex items-center gap-1.5 whitespace-nowrap">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Flows: <strong id="hdr-flow-ts" class="text-slate-100">—</strong></span>
-        </div>
-        <div class="flex items-center gap-1.5 whitespace-nowrap">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>Storages: <strong id="hdr-stor-ts" class="text-slate-100">—</strong></span>
-        </div>
+
+      <div class="flex items-center gap-3">
         <div id="hdr-actions" class="flex items-center gap-2">
-          <button id="btn-refresh" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Refresh</button>
-          <button id="btn-export" class="px-2.5 py-1 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40">Export HTML</button>
+          <button id="btn-refresh" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition">↻ Refresh</button>
+          <button id="btn-export" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition">↓ Export HTML</button>
+        </div>
+        <div class="text-[11px] leading-tight text-slate-400 border-l border-slate-800 pl-3 hidden sm:block">
+          <div class="flex items-center gap-1.5 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span class="text-slate-500 font-semibold">FLOWS</span>
+            <span id="hdr-flow-ts" class="text-slate-200 font-medium">—</span>
+          </div>
+          <div class="flex items-center gap-1.5 whitespace-nowrap mt-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span class="text-slate-500 font-semibold">STORAGES</span>
+            <span id="hdr-stor-ts" class="text-slate-200 font-medium">—</span>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- KPI Row -->
+    <!-- 4 KPI Cards -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5">
-        <div class="text-xs text-slate-400">Combined System Storage</div>
-        <div id="kpi-total-gl" class="text-xl 2xl:text-3xl font-bold text-cyan-300 mt-0.5">—</div>
-        <div id="kpi-total-pct" class="text-xs text-slate-400 mt-0.5">—</div>
+      <div class="bg-[#0c1322] border border-slate-800/90 rounded-xl px-4 py-3 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Upper Murray (Dart + Hume)</span>
+          <span id="kpi-murray-delta" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 whitespace-nowrap">—</span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="kpi-murray-pct" class="text-2xl 2xl:text-3xl font-bold text-white">—</span>
+          <span id="kpi-murray-vol" class="text-xs text-slate-400 whitespace-nowrap">—</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+          <div id="kpi-murray-bar" class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 rounded-full" style="width: 0%"></div>
+        </div>
       </div>
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5">
-        <div class="text-xs text-slate-400">Upper Murray (Dartmouth + Hume)</div>
-        <div id="kpi-murray-gl" class="text-xl 2xl:text-3xl font-bold text-sky-300 mt-0.5">—</div>
-        <div id="kpi-murray-sub" class="text-xs text-slate-400 mt-0.5">—</div>
+
+      <div class="bg-[#0c1322] border border-slate-800/90 rounded-xl px-4 py-3 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Ovens &amp; King Storages</span>
+          <span id="kpi-ovens-delta" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 whitespace-nowrap">—</span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="kpi-ovens-pct" class="text-2xl 2xl:text-3xl font-bold text-white">—</span>
+          <span id="kpi-ovens-vol" class="text-xs text-slate-400 whitespace-nowrap">—</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+          <div id="kpi-ovens-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 rounded-full" style="width: 0%"></div>
+        </div>
       </div>
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5">
-        <div class="text-xs text-slate-400">Ovens &amp; King (Buffalo + W. Hovell)</div>
-        <div id="kpi-ovens-gl" class="text-xl 2xl:text-3xl font-bold text-emerald-300 mt-0.5">—</div>
-        <div id="kpi-ovens-sub" class="text-xs text-slate-400 mt-0.5">—</div>
+
+      <div class="bg-[#0c1322] border border-slate-800/90 rounded-xl px-4 py-3 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Hume &amp; Upper Inflows</span>
+          <span class="text-[11px] font-medium text-emerald-400">Alpine Headwaters</span>
+        </div>
+        <div class="flex items-baseline gap-1.5 mt-1">
+          <span id="kpi-inflow-val" class="text-2xl 2xl:text-3xl font-bold text-white">—</span>
+          <span class="text-xs text-slate-400">ML / day</span>
+        </div>
+        <div id="kpi-inflow-sub" class="text-[11px] text-slate-400 mt-1.5 truncate">—</div>
       </div>
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5">
-        <div class="text-xs text-slate-400">Yarrawonga Weir Outflow</div>
-        <div id="kpi-yarra-flow" class="text-xl 2xl:text-3xl font-bold text-indigo-300 mt-0.5">—</div>
-        <div id="kpi-yarra-sub" class="text-xs text-slate-400 mt-0.5">—</div>
+
+      <div class="bg-[#0c1322] border border-slate-800/90 rounded-xl px-4 py-3 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Yarrawonga Outflows</span>
+          <span class="text-[11px] font-medium text-sky-400">Below Mulwala</span>
+        </div>
+        <div class="flex items-baseline gap-1.5 mt-1">
+          <span id="kpi-outflow-val" class="text-2xl 2xl:text-3xl font-bold text-white">—</span>
+          <span class="text-xs text-slate-400">ML / day</span>
+        </div>
+        <div id="kpi-outflow-sub" class="text-[11px] text-slate-400 mt-1.5 truncate">—</div>
       </div>
     </section>
 
-    <!-- Main Content: Schematic + Inspector -->
+    <!-- Main Grid: Schematic + Inspector -->
     <main class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:h-[calc(100vh-245px)] 2xl:max-h-[820px]">
       <!-- SVG Schematic -->
-      <section class="lg:col-span-8 bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex flex-col justify-between overflow-hidden">
-        <div class="flex-1 flex items-center justify-center min-h-[360px]">
-          <svg id="schematic" viewBox="0 0 1000 520" class="w-full h-full max-h-full select-none">
+      <section class="lg:col-span-8 bg-[#0c1322] border border-slate-800/90 rounded-xl p-3.5 flex flex-col justify-between overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-baseline gap-2.5">
+            <h2 class="text-sm font-semibold text-white">Hydraulic System Schematic</h2>
+            <span class="text-xs text-slate-400">Click any reservoir to inspect</span>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-sky-400 inline-block"></span> Murray</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span> Ovens / King</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-indigo-400 inline-block"></span> Weir Outflow</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span> Canals</span>
+          </div>
+        </div>
+
+        <div class="flex-1 bg-[#070d19] border border-slate-800/80 rounded-lg svg-grid flex items-center justify-center overflow-hidden min-h-[360px]">
+          <svg id="schematic" viewBox="0 0 1000 540" class="w-full h-full max-h-full select-none">
             <defs>
-              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85" />
-                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.95" />
+              <linearGradient id="grad-murray" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#0369a1" stop-opacity="0.95" />
               </linearGradient>
+              <linearGradient id="grad-weir" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#818cf8" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#4338ca" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="grad-ovens" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#0f766e" stop-opacity="0.95" />
+              </linearGradient>
+              <filter id="glow-selected" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#38bdf8" flood-opacity="0.75" />
+              </filter>
             </defs>
 
-            <!-- Arm labels -->
-            <text x="20" y="28" fill="#64748b" font-size="12" font-weight="600">UPPER MURRAY &amp; MITTA MITTA ARM</text>
-            <text x="20" y="315" fill="#64748b" font-size="12" font-weight="600">OVENS &amp; KING ARM</text>
+            <!-- Compass Badge -->
+            <g transform="translate(18, 16)">
+              <rect width="166" height="24" rx="6" fill="#0f172a" stroke="#1e293b" />
+              <text x="10" y="16" fill="#94a3b8" font-size="11" font-weight="600">N ↑  |  East-to-West Flow</text>
+            </g>
 
-            <!-- Flow Lines (Upper Murray) -->
-            <path id="line-jingellic" d="M 180 65 L 360 125" fill="none" stroke="#38bdf8" stroke-width="3" class="flow-line" />
-            <path id="line-colemans" d="M 190 165 L 275 165" fill="none" stroke="#38bdf8" stroke-width="3" class="flow-line" />
-            <path id="line-tallandoon" d="M 275 165 L 360 155" fill="none" stroke="#38bdf8" stroke-width="3" class="flow-line" />
-            <path id="line-heywoods" d="M 510 145 L 590 145" fill="none" stroke="#38bdf8" stroke-width="4" class="flow-line" />
-            <path id="line-doctors_point" d="M 590 145 L 675 145" fill="none" stroke="#38bdf8" stroke-width="4" class="flow-line" />
-            <path id="line-corowa" d="M 675 145 L 755 215" fill="none" stroke="#38bdf8" stroke-width="4" class="flow-line" />
+            <!-- Destination Labels (West) -->
+            <text x="20" y="218" fill="#818cf8" font-size="11" font-weight="600">← To River Murray (Tocumwal)</text>
+            <text x="20" y="108" fill="#fbbf24" font-size="11" font-weight="600">↖ Mulwala Canal (NSW)</text>
+            <text x="20" y="346" fill="#fbbf24" font-size="11" font-weight="600">↙ Yarrawonga Main Ch (VIC)</text>
 
-            <!-- Flow Lines (Ovens & King) -->
-            <path id="line-buffalo_ds" d="M 190 365 L 360 400" fill="none" stroke="#34d399" stroke-width="3" class="flow-line" />
-            <path id="line-cheshunt" d="M 190 460 L 360 420" fill="none" stroke="#34d399" stroke-width="3" class="flow-line" />
-            <path id="line-wangaratta" d="M 360 410 L 540 410" fill="none" stroke="#34d399" stroke-width="3" class="flow-line" />
-            <path id="line-peechelba" d="M 540 410 L 755 265" fill="none" stroke="#34d399" stroke-width="3" class="flow-line" />
+            <!-- Orthogonal Flow Lines (East -> West) -->
+            <!-- Upper Murray into Hume -->
+            <path id="line-jingellic" d="M 970 95 L 820 95" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
+            <!-- Dartmouth -> Colemans -> Tallandoon -> Hume -->
+            <path id="line-colemans" d="M 885 265 L 885 210" fill="none" stroke="#38bdf8" stroke-width="3" class="flow-line" />
+            <path id="line-tallandoon" d="M 885 210 L 745 210 L 745 140" fill="none" stroke="#38bdf8" stroke-width="3.5" class="flow-line" />
+            <!-- Hume -> Heywoods -> Doctors Pt -> Corowa -> Mulwala -->
+            <path id="line-heywoods" d="M 655 95 L 545 95" fill="none" stroke="#38bdf8" stroke-width="4" class="flow-line" />
+            <path id="line-doctors_point" d="M 545 95 L 420 95" fill="none" stroke="#38bdf8" stroke-width="4.5" class="flow-line" />
+            <path id="line-corowa" d="M 420 95 L 275 95 L 275 185" fill="none" stroke="#38bdf8" stroke-width="4.5" class="flow-line" />
 
-            <!-- Yarrawonga Outflows -->
-            <path id="line-yarrawonga_ds" d="M 885 240 L 985 240" fill="none" stroke="#818cf8" stroke-width="5" class="flow-line" />
-            <path id="line-yarrawonga_ch" d="M 870 275 L 985 340" fill="none" stroke="#fbbf24" stroke-width="2.5" class="flow-line" />
-            <path id="line-mulwala_canal" d="M 870 205 L 985 140" fill="none" stroke="#fbbf24" stroke-width="2.5" class="flow-line" />
+            <!-- Ovens & King Arm (Bottom-Right -> West into Mulwala) -->
+            <path id="line-buffalo_ds" d="M 760 400 L 580 400 L 580 435" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
+            <path id="line-cheshunt" d="M 760 490 L 580 490 L 580 435" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
+            <path id="line-wangaratta" d="M 580 435 L 415 435" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
+            <path id="line-peechelba" d="M 415 435 L 275 435 L 275 275" fill="none" stroke="#34d399" stroke-width="4" class="flow-line" />
+
+            <!-- Yarrawonga Outflows (West) -->
+            <path id="line-yarrawonga_ds" d="M 195 230 L 35 230" fill="none" stroke="#818cf8" stroke-width="5" class="flow-line" />
+            <path id="line-mulwala_canal" d="M 225 185 L 225 120 L 95 120" fill="none" stroke="#fbbf24" stroke-width="2.5" class="flow-line" />
+            <path id="line-yarrawonga_ch" d="M 225 275 L 225 332 L 95 332" fill="none" stroke="#fbbf24" stroke-width="2.5" class="flow-line" />
 
             <!-- Storage Nodes -->
-            <g id="node-dartmouth" class="node-card" transform="translate(30, 120)"></g>
-            <g id="node-hume" class="node-card" transform="translate(360, 100)"></g>
-            <g id="node-mulwala" class="node-card" transform="translate(745, 195)"></g>
-            <g id="node-buffalo" class="node-card" transform="translate(30, 325)"></g>
-            <g id="node-william_hovell" class="node-card" transform="translate(30, 420)"></g>
+            <g id="node-hume" class="node-card" transform="translate(655, 50)"></g>
+            <g id="node-dartmouth" class="node-card" transform="translate(800, 265)"></g>
+            <g id="node-mulwala" class="node-card" transform="translate(195, 185)"></g>
+            <g id="node-buffalo" class="node-card" transform="translate(760, 360)"></g>
+            <g id="node-william_hovell" class="node-card" transform="translate(760, 450)"></g>
 
-            <!-- Flow Gauge Pills -->
+            <!-- Flow Pills -->
             <g id="gauge-pills"></g>
           </svg>
         </div>
-        <p class="text-[11px] text-slate-400 border-t border-slate-800 pt-2 mt-2">
-          Data cadence: River &amp; channel flows reflect latest available WMIS TELEM / BOM KISTERS telemetry; reservoir storage volumes update daily/weekly via BOM Water Data Online.
+
+        <p class="text-[11px] text-slate-400 mt-2">
+          ⓘ Flows update via BOM KISTERS / WMIS telemetry. Reservoir volumes update daily/weekly via BOM Water Data Online and may lag recent rain or releases.
         </p>
       </section>
 
       <!-- Inspector Panel -->
-      <aside class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex flex-col gap-3 overflow-y-auto">
-        <div class="flex items-start justify-between gap-2">
+      <aside class="lg:col-span-4 bg-[#0c1322] border border-slate-800/90 rounded-xl p-4 flex flex-col justify-between gap-3 overflow-y-auto">
+        <div class="flex flex-col gap-3 flex-1">
           <div>
-            <div id="insp-type" class="text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">Storage Inspector</div>
-            <h2 id="insp-title" class="text-lg font-bold text-slate-100">Dartmouth Dam</h2>
-            <div id="insp-sub" class="text-xs text-slate-400">Mitta Mitta River • sp-o10298</div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="insp-cat" class="text-[10px] font-bold uppercase tracking-widest text-sky-400">HEADWORKS STORAGE</span>
+              <span id="insp-bom-pill" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800 font-mono">—</span>
+            </div>
+            <h2 id="insp-title" class="text-lg font-bold text-white mt-0.5">—</h2>
+            <p id="insp-desc" class="text-xs text-slate-400 mt-1 leading-relaxed">—</p>
           </div>
-          <span id="insp-badge" class="text-sm font-bold px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">—</span>
+
+          <!-- 2x2 Metrics -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-[#070d19] border border-slate-800/90 rounded-lg p-2.5">
+              <div class="text-[11px] text-slate-400">Current Volume</div>
+              <div id="insp-vol" class="text-base font-bold text-white mt-0.5">—</div>
+              <div id="insp-cap" class="text-[11px] text-slate-500">—</div>
+            </div>
+            <div class="bg-[#070d19] border border-slate-800/90 rounded-lg p-2.5">
+              <div class="text-[11px] text-slate-400">Storage Level</div>
+              <div id="insp-pct" class="text-base font-bold text-sky-400 mt-0.5">—</div>
+              <div id="insp-delta" class="text-[11px] text-emerald-400">—</div>
+            </div>
+            <div class="bg-[#070d19] border border-slate-800/90 rounded-lg p-2.5">
+              <div id="insp-in-lbl" class="text-[11px] text-slate-400">Upstream / Inflow</div>
+              <div id="insp-in-val" class="text-sm font-bold text-emerald-400 mt-0.5">—</div>
+            </div>
+            <div class="bg-[#070d19] border border-slate-800/90 rounded-lg p-2.5">
+              <div id="insp-out-lbl" class="text-[11px] text-slate-400">Outflow / Release</div>
+              <div id="insp-out-val" class="text-sm font-bold text-sky-300 mt-0.5">—</div>
+            </div>
+          </div>
+
+          <!-- 12-Month Current vs Prior Year Chart -->
+          <div class="flex-1 flex flex-col min-h-[190px]">
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span class="font-semibold uppercase tracking-wider text-slate-400">12-Month Storage Trend (%)</span>
+              <span class="text-slate-500">Current vs Prior Year</span>
+            </div>
+            <div class="flex-1 relative min-h-[170px] bg-[#070d19] border border-slate-800/80 rounded-lg p-2">
+              <canvas id="insp-chart"></canvas>
+            </div>
+          </div>
         </div>
 
-        <div id="insp-metrics" class="grid grid-cols-2 gap-2 text-xs"></div>
-
-        <div class="flex-1 min-h-[200px] flex flex-col">
-          <div class="text-xs text-slate-400 mb-1">24-Month Storage Volume History (GL)</div>
-          <div class="flex-1 relative min-h-[180px]">
-            <canvas id="insp-chart"></canvas>
-          </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-800/80 pt-2">
+          <span>Feed: ./murray_ovens_data.json</span>
+          <a href="murray_ovens_data.json" download class="text-sky-400 hover:text-sky-300 font-medium">Download JSON ↓</a>
         </div>
       </aside>
     </main>
@@ -140,33 +258,74 @@
 
   <script>
     let DATA = null;
+    let SELECTED_ID = "dartmouth";
     let chartInstance = null;
 
+    const META = {
+      dartmouth: {
+        cat: "HEADWORKS STORAGE", grad: "url(#grad-murray)",
+        desc: "Victoria's largest dam on the Mitta Mitta River. Acts as the primary long-term drought reserve feeding Lake Hume.",
+        inflow: (d) => ({ lbl: "7-Day Net Change", val: d.storages.dartmouth?.net_7d_mld != null ? `${d.storages.dartmouth.net_7d_mld >= 0 ? '+' : ''}${d.storages.dartmouth.net_7d_mld.toLocaleString()} ML/d` : "—" }),
+        outflow: (d) => ({ lbl: "Mitta @ Colemans", val: fmtFlow(d.flows.colemans?.flow_mld) })
+      },
+      hume: {
+        cat: "MAIN-STEM STORAGE", grad: "url(#grad-murray)",
+        desc: "Major River Murray regulating storage east of Albury-Wodonga, fed by the Upper Murray (Jingellic) and Mitta Mitta River.",
+        inflow: (d) => ({ lbl: "Jingellic + Tallandoon", val: fmtFlow((d.flows.jingellic?.flow_mld || 0) + (d.flows.tallandoon?.flow_mld || 0)) }),
+        outflow: (d) => ({ lbl: "Murray @ Heywoods", val: fmtFlow(d.flows.heywoods?.flow_mld) })
+      },
+      mulwala: {
+        cat: "WEIR STORAGE", grad: "url(#grad-weir)",
+        desc: "Yarrawonga Weir storage at the confluence of the Murray and Ovens rivers, feeding Yarrawonga Main Channel and Mulwala Canal.",
+        inflow: (d) => ({ lbl: "Corowa + Peechelba", val: fmtFlow((d.flows.corowa?.flow_mld || 0) + (d.flows.peechelba?.flow_mld || 0)) }),
+        outflow: (d) => ({ lbl: "Yarrawonga DS", val: fmtFlow(d.flows.yarrawonga_ds?.flow_mld) })
+      },
+      buffalo: {
+        cat: "OVENS ARM STORAGE", grad: "url(#grad-ovens)",
+        desc: "Gated storage on the Buffalo River at the foot of Mount Buffalo, regulating summer irrigation and environmental flows into the Ovens.",
+        inflow: (d) => ({ lbl: "7-Day Net Change", val: d.storages.buffalo?.net_7d_mld != null ? `${d.storages.buffalo.net_7d_mld >= 0 ? '+' : ''}${d.storages.buffalo.net_7d_mld.toLocaleString()} ML/d` : "—" }),
+        outflow: (d) => ({ lbl: "Buffalo @ Buffalo", val: fmtFlow(d.flows.buffalo_ds?.flow_mld) })
+      },
+      william_hovell: {
+        cat: "KING RIVER STORAGE", grad: "url(#grad-ovens)",
+        desc: "Upper King River storage near Cheshunt supplying the King Valley and joining the Ovens River at Wangaratta.",
+        inflow: (d) => ({ lbl: "7-Day Net Change", val: d.storages.william_hovell?.net_7d_mld != null ? `${d.storages.william_hovell.net_7d_mld >= 0 ? '+' : ''}${d.storages.william_hovell.net_7d_mld.toLocaleString()} ML/d` : "—" }),
+        outflow: (d) => ({ lbl: "King @ Cheshunt", val: fmtFlow(d.flows.cheshunt?.flow_mld) })
+      }
+    };
+
     const GAUGE_POS = {
-      jingellic: [255, 82], colemans: [235, 192], tallandoon: [315, 192],
-      heywoods: [550, 120], doctors_point: [635, 120], corowa: [715, 165],
-      yarrawonga_ds: [935, 222], yarrawonga_ch: [935, 345], mulwala_canal: [935, 132],
-      buffalo_ds: [265, 365], cheshunt: [265, 462], wangaratta: [450, 392], peechelba: [645, 365]
+      jingellic: [905, 72], colemans: [925, 232], tallandoon: [810, 190],
+      heywoods: [595, 72], doctors_point: [475, 72], corowa: [345, 72],
+      yarrawonga_ds: [115, 252], mulwala_canal: [160, 142], yarrawonga_ch: [160, 312],
+      buffalo_ds: [665, 382], cheshunt: [665, 512], wangaratta: [495, 415], peechelba: [345, 355]
     };
 
     const fmtGL = ml => ml == null ? "—" : (ml >= 10000 ? `${(ml/1000).toLocaleString(undefined,{maximumFractionDigits:1})} GL` : `${Math.round(ml).toLocaleString()} ML`);
     const fmtFlow = v => v == null ? "Offline" : `${Math.round(v).toLocaleString()} ML/d`;
+    const fmtDelta = d => d == null ? "—" : `${d >= 0 ? "+" : ""}${d.toFixed(1)}% / 7d`;
 
     function renderStorageNode(id, s) {
       const g = document.getElementById(`node-${id}`);
       if (!g || !s) return;
-      const w = 150, h = 85;
+      const w = 165, h = 84;
       const pct = Math.max(0, Math.min(100, s.percent_full || 0));
-      const fillH = Math.round((pct / 100) * (h - 24));
+      const fillH = Math.round((pct / 100) * (h - 22));
+      const isSel = id === SELECTED_ID;
+      g.setAttribute("filter", isSel ? "url(#glow-selected)" : "");
       g.innerHTML = `
-        <rect width="${w}" height="${h}" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
-        <clipPath id="clip-${id}"><rect x="2" y="22" width="${w-4}" height="${h-24}" rx="8" /></clipPath>
-        <rect x="2" y="${h - fillH}" width="${w-4}" height="${fillH}" fill="url(#waterGrad)" clip-path="url(#clip-${id})" />
-        <text x="10" y="16" fill="#e2e8f0" font-size="11.5" font-weight="700">${s.name}</text>
-        <text x="10" y="50" fill="#ffffff" font-size="15" font-weight="800">${pct.toFixed(1)}%</text>
-        <text x="10" y="70" fill="#e0f2fe" font-size="11">${fmtGL(s.volume_ml)} / ${fmtGL(s.capacity_ml)}</text>
+        <rect width="${w}" height="${h}" rx="10" fill="#0f172a" stroke="${isSel ? '#38bdf8' : '#334155'}" stroke-width="${isSel ? 2.2 : 1.2}" />
+        <clipPath id="clip-${id}"><rect x="2" y="20" width="${w-4}" height="${h-22}" rx="8" /></clipPath>
+        <rect x="2" y="${h - fillH}" width="${w-4}" height="${fillH}" fill="${META[id].grad}" clip-path="url(#clip-${id})" />
+        <text x="10" y="16" fill="#f1f5f9" font-size="11.5" font-weight="700">${s.name}</text>
+        <text x="${w-10}" y="16" text-anchor="end" fill="#e0f2fe" font-size="11.5" font-weight="700">${Math.round(s.percent_full)}%</text>
+        <text x="10" y="72" fill="#ffffff" font-size="11" font-weight="600">${fmtGL(s.volume_ml)} / ${fmtGL(s.capacity_ml)}</text>
       `;
-      g.onclick = () => inspectStorage(id);
+      g.onclick = () => { SELECTED_ID = id; renderAllNodes(); inspectStorage(id); };
+    }
+
+    function renderAllNodes() {
+      for (const [id, s] of Object.entries(DATA.storages || {})) renderStorageNode(id, s);
     }
 
     function renderFlows() {
@@ -180,19 +339,20 @@
             line.classList.add("flow-offline");
           } else {
             const logScale = Math.log10(Math.max(10, f.flow_mld));
-            line.setAttribute("stroke-width", (1.5 + logScale * 0.9).toFixed(1));
-            line.style.setProperty("--flow-dur", `${Math.max(0.7, 4.2 - logScale * 0.7).toFixed(2)}s`);
+            line.setAttribute("stroke-width", (1.8 + logScale * 0.85).toFixed(1));
+            line.style.setProperty("--flow-dur", `${Math.max(0.75, 4.0 - logScale * 0.65).toFixed(2)}s`);
           }
         }
         const pos = GAUGE_POS[id];
         if (!pos) continue;
-        const label = f.flow_mld == null ? `${f.name.split("@").pop().trim()}: Offline` : `${f.name.split("@").pop().trim()}: ${Math.round(f.flow_mld).toLocaleString()}`;
-        const pillW = Math.max(82, label.length * 6.2 + 12);
+        const shortName = f.name.split("@").pop().trim().replace(" (NSW)", "");
+        const text = f.flow_mld == null ? `${shortName}: Offline` : `${shortName}: ${Math.round(f.flow_mld).toLocaleString()} ML/d`;
+        const pillW = Math.max(96, text.length * 5.8 + 14);
         const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
         g.setAttribute("transform", `translate(${pos[0] - pillW/2}, ${pos[1] - 11})`);
         g.innerHTML = `
-          <rect width="${pillW}" height="20" rx="10" fill="#020617" fill-opacity="0.9" stroke="${f.flow_mld == null ? '#475569' : '#38bdf8'}" stroke-width="1" />
-          <text x="${pillW/2}" y="13.5" text-anchor="middle" fill="${f.flow_mld == null ? '#94a3b8' : '#e2e8f0'}" font-size="10" font-weight="600">${label}</text>
+          <rect width="${pillW}" height="22" rx="6" fill="#0f172a" fill-opacity="0.95" stroke="${f.flow_mld == null ? '#334155' : '#1e3a5f'}" stroke-width="1" />
+          <text x="${pillW/2}" y="14.5" text-anchor="middle" fill="${f.flow_mld == null ? '#64748b' : '#cbd5e1'}" font-size="10" font-weight="600">${text}</text>
         `;
         container.appendChild(g);
       }
@@ -200,70 +360,113 @@
 
     function inspectStorage(id) {
       const s = DATA.storages[id];
-      if (!s) return;
-      document.getElementById("insp-title").textContent = s.name;
-      document.getElementById("insp-sub").textContent = `${s.river} • BOM ${s.station_no}`;
-      document.getElementById("insp-badge").textContent = `${s.percent_full.toFixed(1)}%`;
-      document.getElementById("insp-metrics").innerHTML = `
-        <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5"><div class="text-slate-400">Current Volume</div><div class="text-sm font-bold mt-0.5">${fmtGL(s.volume_ml)}</div></div>
-        <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5"><div class="text-slate-400">Full Capacity</div><div class="text-sm font-bold mt-0.5">${fmtGL(s.capacity_ml)}</div></div>
-        <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5"><div class="text-slate-400">Latest Reading</div><div class="text-sm font-bold mt-0.5">${(s.timestamp || "—").slice(0,10)}</div></div>
-        <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5"><div class="text-slate-400">Series</div><div class="text-xs font-medium mt-0.5 truncate">${s.ts_name || "BOM"}</div></div>
-      `;
+      const m = META[id];
+      if (!s || !m) return;
 
-      const hist = s.history || [];
-      const labels = hist.map(h => h.month);
-      const vals = hist.map(h => +(h.volume_ml / 1000).toFixed(2));
+      document.getElementById("insp-cat").textContent = m.cat;
+      document.getElementById("insp-bom-pill").textContent = `BOM ${s.station_no} · ${(s.timestamp || "").slice(0, 10)}`;
+      document.getElementById("insp-title").textContent = s.name;
+      document.getElementById("insp-desc").textContent = m.desc;
+      document.getElementById("insp-vol").textContent = fmtGL(s.volume_ml);
+      document.getElementById("insp-cap").textContent = `of ${fmtGL(s.capacity_ml)}`;
+      document.getElementById("insp-pct").textContent = `${s.percent_full.toFixed(1)}%`;
+      document.getElementById("insp-delta").textContent = s.delta_7d_pct != null ? `${s.delta_7d_pct >= 0 ? "+" : ""}${s.delta_7d_pct.toFixed(1)}% past 7 days` : "7d delta unavailable";
+
+      const inf = m.inflow(DATA);
+      const out = m.outflow(DATA);
+      document.getElementById("insp-in-lbl").textContent = inf.lbl;
+      document.getElementById("insp-in-val").textContent = inf.val;
+      document.getElementById("insp-out-lbl").textContent = out.lbl;
+      document.getElementById("insp-out-val").textContent = out.val;
+
+      const trend = s.trend_12m || [];
       if (chartInstance) chartInstance.destroy();
       chartInstance = new Chart(document.getElementById("insp-chart"), {
         type: "line",
         data: {
-          labels,
-          datasets: [{ label: "Volume (GL)", data: vals, borderColor: "#38bdf8", backgroundColor: "rgba(56,189,248,0.15)", fill: true, tension: 0.3, pointRadius: 2 }]
+          labels: trend.map(t => t.label),
+          datasets: [
+            {
+              label: "Current Year (%)",
+              data: trend.map(t => t.current_pct),
+              borderColor: "#38bdf8",
+              backgroundColor: "rgba(56, 189, 248, 0.14)",
+              borderWidth: 2.2,
+              pointRadius: 2.5,
+              fill: true,
+              tension: 0.35
+            },
+            {
+              label: "Prior Year (%)",
+              data: trend.map(t => t.prior_pct),
+              borderColor: "#64748b",
+              borderDash: [4, 4],
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: false,
+              tension: 0.35
+            }
+          ]
         },
         options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: "#0f172a", borderColor: "#334155", borderWidth: 1 }
+          },
           scales: {
-            x: { ticks: { color: "#94a3b8", maxTicksLimit: 6 }, grid: { color: "#1e293b" } },
-            y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+            x: { ticks: { color: "#64748b", font: { size: 10 } }, grid: { display: false } },
+            y: { min: 0, max: 100, ticks: { color: "#64748b", font: { size: 10 }, callback: v => `${v}%` }, grid: { color: "rgba(30,41,59,0.6)" } }
           }
         }
       });
     }
 
     function renderAll() {
-      const st = Object.values(DATA.storages || {});
-      const totVol = st.reduce((a, b) => a + (b.volume_ml || 0), 0);
-      const totCap = st.reduce((a, b) => a + (b.capacity_ml || 0), 0);
-      document.getElementById("kpi-total-gl").textContent = fmtGL(totVol);
-      document.getElementById("kpi-total-pct").textContent = `${((totVol/totCap)*100).toFixed(1)}% of ${fmtGL(totCap)}`;
+      const fList = Object.values(DATA.flows || {});
+      const liveFlows = fList.filter(f => f.flow_mld != null).length;
+      document.getElementById("hdr-live-pill").textContent = `• BOM/WMIS Live Flows (${liveFlows}/${fList.length}) + BOM Storages`;
 
       const murray = ["dartmouth", "hume"].map(k => DATA.storages[k]).filter(Boolean);
       const mVol = murray.reduce((a, b) => a + b.volume_ml, 0);
       const mCap = murray.reduce((a, b) => a + b.capacity_ml, 0);
-      document.getElementById("kpi-murray-gl").textContent = fmtGL(mVol);
-      document.getElementById("kpi-murray-sub").textContent = `${((mVol/mCap)*100).toFixed(1)}% combined`;
+      const mPct = mCap ? (mVol / mCap) * 100 : 0;
+      document.getElementById("kpi-murray-pct").textContent = `${mPct.toFixed(1)}%`;
+      document.getElementById("kpi-murray-vol").textContent = `${fmtGL(mVol)} / ${fmtGL(mCap)}`;
+      document.getElementById("kpi-murray-bar").style.width = `${Math.min(100, mPct)}%`;
+      document.getElementById("kpi-murray-delta").textContent = fmtDelta(DATA.storages.dartmouth?.delta_7d_pct);
 
       const ovens = ["buffalo", "william_hovell"].map(k => DATA.storages[k]).filter(Boolean);
       const oVol = ovens.reduce((a, b) => a + b.volume_ml, 0);
       const oCap = ovens.reduce((a, b) => a + b.capacity_ml, 0);
-      document.getElementById("kpi-ovens-gl").textContent = fmtGL(oVol);
-      document.getElementById("kpi-ovens-sub").textContent = `${((oVol/oCap)*100).toFixed(1)}% combined`;
+      const oPct = oCap ? (oVol / oCap) * 100 : 0;
+      document.getElementById("kpi-ovens-pct").textContent = `${oPct.toFixed(1)}%`;
+      document.getElementById("kpi-ovens-vol").textContent = `${fmtGL(oVol)} / ${fmtGL(oCap)}`;
+      document.getElementById("kpi-ovens-bar").style.width = `${Math.min(100, oPct)}%`;
+      document.getElementById("kpi-ovens-delta").textContent = fmtDelta(DATA.storages.buffalo?.delta_7d_pct);
 
-      const yFlow = DATA.flows?.yarrawonga_ds?.flow_mld;
-      const yCh = DATA.flows?.yarrawonga_ch?.flow_mld;
-      document.getElementById("kpi-yarra-flow").textContent = fmtFlow(yFlow);
-      document.getElementById("kpi-yarra-sub").textContent = `Main Ch: ${fmtFlow(yCh)}`;
+      const jing = DATA.flows.jingellic?.flow_mld || 0;
+      const tall = DATA.flows.tallandoon?.flow_mld || 0;
+      const peec = DATA.flows.peechelba?.flow_mld || 0;
+      document.getElementById("kpi-inflow-val").textContent = Math.round(jing + tall).toLocaleString();
+      document.getElementById("kpi-inflow-sub").textContent = `Jing ${Math.round(jing).toLocaleString()} · Tall ${Math.round(tall).toLocaleString()} · Peechelba ${Math.round(peec).toLocaleString()}`;
 
-      const flowDates = Object.values(DATA.flows || {}).map(f => f.timestamp).filter(Boolean).sort();
-      const storDates = st.map(s => s.timestamp).filter(Boolean).sort();
+      const yds = DATA.flows.yarrawonga_ds?.flow_mld;
+      const ych = DATA.flows.yarrawonga_ch?.flow_mld;
+      const mcn = DATA.flows.mulwala_canal?.flow_mld;
+      document.getElementById("kpi-outflow-val").textContent = yds != null ? Math.round(yds).toLocaleString() : "—";
+      document.getElementById("kpi-outflow-sub").textContent = `River ${yds != null ? Math.round(yds).toLocaleString() : "—"} · Main Ch ${ych != null ? Math.round(ych).toLocaleString() : "—"} · Mulwala ${mcn != null ? Math.round(mcn).toLocaleString() : "Offline"}`;
+
+      const flowDates = fList.map(f => f.timestamp).filter(Boolean).sort();
+      const storDates = Object.values(DATA.storages || {}).map(s => s.timestamp).filter(Boolean).sort();
       document.getElementById("hdr-flow-ts").textContent = flowDates.length ? flowDates.at(-1).slice(0, 16).replace("T", " ") : "—";
       document.getElementById("hdr-stor-ts").textContent = storDates.length ? storDates.at(-1).slice(0, 10) : "—";
 
-      for (const [id, s] of Object.entries(DATA.storages || {})) renderStorageNode(id, s);
+      renderAllNodes();
       renderFlows();
-      inspectStorage(DATA.storages.dartmouth ? "dartmouth" : Object.keys(DATA.storages)[0]);
+      inspectStorage(DATA.storages[SELECTED_ID] ? SELECTED_ID : Object.keys(DATA.storages)[0]);
     }
 
     async function loadData() {
