@@ -437,7 +437,15 @@
           },
           scales: {
             x: { ticks: { color: "#64748b", font: { size: 10 } }, grid: { display: false } },
-            y: { min: 0, max: 100, ticks: { color: "#64748b", font: { size: 10 }, callback: v => `${v}%` }, grid: { color: "rgba(30,41,59,0.6)" } }
+            y: {
+              min: 0,
+              max: (() => {
+                const m = Math.max(100, ...trend.flatMap(t => [t.current_pct || 0, t.prior_pct || 0]));
+                return m > 100 ? Math.ceil((m + 1) / 5) * 5 : 100;
+              })(),
+              ticks: { color: "#64748b", font: { size: 10 }, callback: v => `${v}%` },
+              grid: { color: ctx => ctx.tick.value === 100 ? "rgba(56,189,248,0.45)" : "rgba(30,41,59,0.6)" }
+            }
           }
         }
       });
