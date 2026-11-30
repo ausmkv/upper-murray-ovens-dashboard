@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""
+Hybrid live data fetcher for the Upper Murray & Ovens Water System Dashboard.
+- Hourly river & channel flows: Victoria WMIS TELEM -> automatic BOM KISTERS fallback
+- Reservoir storage volumes & 730-day history: BOM Water Data Online (KISTERS)
+"""
+
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import requests
+
+WMIS_URL = "https://data.water.vic.gov.au/WMIS/cgi/webservice.exe"
+BOM_URL = "https://www.bom.gov.au/waterdata/services"
+OUT_FILE = Path(__file__).parent / "murray_ovens_data.json"
+
+STORAGES = [
+    {"id": "dartmouth", "station_no": "sp-o10298", "name": "Dartmouth Dam", "river": "Mitta Mitta River", "capacity_ml": 3856000, "arm": "murray"},
+    {"id": "hume", "station_no": "sp-o10510", "name": "Lake Hume", "river": "River Murray", "capacity_ml": 3005000, "arm": "murray"},
+    {"id": "mulwala", "station_no": "sp-o10814", "name": "Lake Mulwala", "river": "Yarrawonga Weir", "capacity_ml": 117500, "arm": "murray"},
+    {"id": "buffalo", "station_no": "sp-o10109", "name": "Lake Buffalo", "river": "Buffalo River", "capacity_ml": 23504, "arm": "ovens"},
+    {"id": "william_hovell", "station_no": "sp-o11590", "name": "Lake William Hovell", "river": "King River", "capacity_ml": 13690, "arm": "ovens"},
+]
+
+FLOW_GAUGES = [
+    {"id": "jingellic", "wmis": "401201", "bom": "401201", "name": "Murray @ Jingellic", "arm": "murray"},
+    {"id": "colemans", "wmis": "401211", "bom": "401211", "name": "Mitta @ Colemans", "arm": "murray"},
+    {"id": "tallandoon", "wmis": "401204", "bom": "401204", "name": "Mitta @ Tallandoon", "arm": "murray"},
+    {"id": "heywoods", "wmis": "409016", "bom": "409016", "name": "Murray @ Heywoods", "arm": "murray"},
+    {"id": "doctors_point", "wmis": "409017", "bom": "409017", "name": "Murray @ Doctors Pt", "arm": "murray"},
+    {"id": "corowa", "wmis": "409002", "bom": "409002", "name": "Murray @ Corowa", "arm": "murray"},
+    {"id": "yarrawonga_ds", "wmis": "409025", "bom": "409025", "name": "Murray @ Yarrawonga", "arm": "murray"},
+    {"id": "yarrawonga_ch", "wmis": "409710", "bom": "409710", "name": "Yarrawonga Main Ch", "arm": "canal"},
+    {"id": "mulwala_canal", "wmis": "409026", "bom": "409026", "name": "Mulwala Canal (NSW)", "arm": "canal"},
+    {"id": "buffalo_ds", "wmis": "403220", "bom": "403220", "name": "Buffalo @ Buffalo", "arm": "ovens"},
+    {"id": "cheshunt", "wmis": "403227", "bom": "403227", "name": "King @ Cheshunt", "arm": "ovens"},
+    {"id": "wangaratta", "wmis": "403200", "bom": "403200", "name": "Ovens @ Wangaratta", "arm": "ovens"},
+    {"id": "peechelba", "wmis": "403241", "bom": "403241", "name": "Ovens @ Peechelba", "arm": "ovens"},
+]
+
+
+def fetch_wmis_flows(site_ids):
+    """Batch query Victoria WMIS TELEM for latest ML/day flows."""
+    payload = {
+        "function": "get_latest_ts_values",
+        "version": "2",
+        "params": {
+            "site_list": ",".join(site_ids),
+            "datasource": "TELEM",
+            "trace_list": [{"varfrom": "100.00", "varto": "141.00"}],
+        },
+    }
+    results = {}
+    try:
+        r = requests.post(WMIS_URL, data=json.dumps(payload), headers={"Content-Type": "application/json"}, timeout=30)
+        data = r.json()
+        if data.get("error_num"):
+            print(f"[WARN] WMIS error {data.get('error_num')}: {data.get('error_msg')}", file=sys.stderr)
+        for site_obj in data.get("return", {}).get("sites", []):
+            site = str(site_obj.get("site", ""))
+            traces = site_obj.get("traces") or []
+            if traces and traces[0].get("v") is not None:
+                val = float(traces[0]["v"])
+                ts = traces[0].get("t", "")
+                results[site] = {"flow_mld": round(val, 1), "timestamp": ts, "source": "WMIS TELEM"}
+    except Exception as e:
+        print(f"[WARN] WMIS batch error: {e}", file=sys.stderr)
+    return results
+
+
+def fetch_bom_latest_flow(station_no):
+    """Fallback to BOM KISTERS Water Course Discharge (cumecs * 86.4 -> ML/day)."""
+    try:
+        ts_rows = requests.get(BOM_URL, params={
+            "service": "kisters", "type": "queryServices", "request": "getTimeseriesList",
+            "datasource": "0", "format": "json", "station_no": station_no,
+            "parametertype_name": "Water Course Discharge",
+            "returnfields": "ts_id,ts_name",
+        }, timeout=25).json()
+        if len(ts_rows) < 2:
+            return None
+        candidates = sorted(
+            ts_rows[1:],
+            key=lambda r: (0 if "DailyMean.24HR" in r[1] else 1 if "AsStored" in r[1] else 2)
+        )
+        start = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%d")
+        for ts_id, ts_name in candidates[:5]:
+            vals = requests.get(BOM_URL, params={
+                "service": "kisters", "type": "queryServices", "request": "getTimeseriesValues",
+                "datasource": "0", "format": "json", "ts_id": ts_id, "from": start,
+            }, timeout=25).json()
+            data_pts = vals[0].get("data", []) if vals else []
+            valid = [p for p in data_pts if len(p) >= 2 and p[1] is not None]
+            if valid:
+                ts, cumecs = valid[-1][0], float(valid[-1][1])
+                return {"flow_mld": round(cumecs * 86.4, 1), "timestamp": ts, "source": "BOM KISTERS"}
+        return None
+    except Exception as e:
+        print(f"[WARN] BOM flow fallback failed for {station_no}: {e}", file=sys.stderr)
+        return None
+
+
+def fetch_bom_storage(storage_cfg):
+    """Fetch latest Storage Volume + 730-day monthly history from BOM KISTERS."""
+    st = storage_cfg["station_no"]
+    ts_rows = requests.get(BOM_URL, params={
+        "service": "kisters", "type": "queryServices", "request": "getTimeseriesList",
+        "datasource": "0", "format": "json", "station_no": st,
+        "parametertype_name": "Storage Volume",
+        "returnfields": "ts_id,ts_name",
+    }, timeout=25).json()
+    if len(ts_rows) < 2:
+        return None
+
+    candidates = ts_rows[1:]
+    start = (datetime.now(timezone.utc) - timedelta(days=730)).strftime("%Y-%m-%d")
+    best_valid, chosen = None, None
+    for ts_id, ts_name in candidates[:6]:
+        if "Yearly" in ts_name or "Monthly" in ts_name:
+            continue
+        vals = requests.get(BOM_URL, params={
+            "service": "kisters", "type": "queryServices", "request": "getTimeseriesValues",
+            "datasource": "0", "format": "json", "ts_id": ts_id, "from": start,
+        }, timeout=30).json()
+        data_pts = vals[0].get("data", []) if vals else []
+        valid = [(p[0], float(p[1])) for p in data_pts if len(p) >= 2 and p[1] is not None]
+        if valid and (best_valid is None or valid[-1][0] > best_valid[-1][0]):
+            best_valid, chosen = valid, (ts_id, ts_name)
+    if not best_valid:
+        return None
+    valid = best_valid
+
+    latest_ts, latest_ml = valid[-1]
+    cap = storage_cfg["capacity_ml"]
+    pct = round((latest_ml / cap) * 100, 1) if cap else 0.0
+
+    # Monthly averages for current vs prior 12 months
+    monthly = {}
+    for ts_str, v in valid:
+        ym = ts_str[:7]
+        monthly.setdefault(ym, []).append(v)
+    history = [{"month": ym, "volume_ml": round(sum(vs) / len(vs), 1)} for ym, vs in sorted(monthly.items())]
+
+    return {
+        **storage_cfg,
+        "volume_ml": round(latest_ml, 1),
+        "percent_full": pct,
+        "timestamp": latest_ts,
+        "ts_name": chosen[1],
+        "history": history[-24:],
+    }
+
+
+def main():
+    print("Fetching WMIS TELEM hourly flows...")
+    wmis_map = fetch_wmis_flows([g["wmis"] for g in FLOW_GAUGES])
+
+    flows = {}
+    for g in FLOW_GAUGES:
+        rec = wmis_map.get(g["wmis"])
+        if not rec:
+            rec = fetch_bom_latest_flow(g["bom"])
+        flows[g["id"]] = {
+            "id": g["id"],
+            "name": g["name"],
+            "arm": g["arm"],
+            "station_no": g["bom"],
+            "flow_mld": rec["flow_mld"] if rec else None,
+            "timestamp": rec["timestamp"] if rec else None,
+            "source": rec["source"] if rec else "OFFLINE",
+        }
+        status = f"{rec['flow_mld']:>8.1f} ML/d ({rec['source']})" if rec else "OFFLINE"
+        print(f"  [FLOW] {g['name']:<22} | {status}")
+
+    print("\nFetching BOM KISTERS storages (730d)...")
+    storages = {}
+    for s in STORAGES:
+        rec = fetch_bom_storage(s)
+        if rec:
+            storages[s["id"]] = rec
+            print(f"  [STOR] {s['name']:<22} | {rec['volume_ml']:>10,.0f} ML ({rec['percent_full']:>5.1f}%) | {rec['timestamp'][:10]}")
+        else:
+            print(f"  [STOR] {s['name']:<22} | OFFLINE")
+
+    output = {
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "storages": storages,
+        "flows": flows,
+    }
+    OUT_FILE.write_text(json.dumps(output, indent=2), encoding="utf-8")
+    print(f"\nSaved -> {OUT_FILE}")
+
+
+if __name__ == "__main__":
+    main()

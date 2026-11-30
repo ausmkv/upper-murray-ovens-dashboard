@@ -1,0 +1,674 @@
+{
+  "generated_utc": "2026-11-30T10:30:57.895467+00:00",
+  "storages": {
+    "dartmouth": {
+      "id": "dartmouth",
+      "station_no": "sp-o10298",
+      "name": "Dartmouth Dam",
+      "river": "Mitta Mitta River",
+      "capacity_ml": 3856000,
+      "arm": "murray",
+      "volume_ml": 3092513.8,
+      "percent_full": 80.2,
+      "timestamp": "2026-11-29T13:00:00.000+10:00",
+      "ts_name": "Harmonised.Provisionalbest.AsStored.1",
+      "history": [
+        {
+          "month": "2024-12",
+          "volume_ml": 3423686.3
+        },
+        {
+          "month": "2025-01",
+          "volume_ml": 3399356.4
+        },
+        {
+          "month": "2025-02",
+          "volume_ml": 3338649.1
+        },
+        {
+          "month": "2025-03",
+          "volume_ml": 3231240.1
+        },
+        {
+          "month": "2025-04",
+          "volume_ml": 3036691.6
+        },
+        {
+          "month": "2025-05",
+          "volume_ml": 2868350.2
+        },
+        {
+          "month": "2025-06",
+          "volume_ml": 2660707.6
+        },
+        {
+          "month": "2025-07",
+          "volume_ml": 2576176.6
+        },
+        {
+          "month": "2025-08",
+          "volume_ml": 2616528.8
+        },
+        {
+          "month": "2025-09",
+          "volume_ml": 2710124.3
+        },
+        {
+          "month": "2025-10",
+          "volume_ml": 2784243.8
+        },
+        {
+          "month": "2025-11",
+          "volume_ml": 2829086.5
+        },
+        {
+          "month": "2025-12",
+          "volume_ml": 2832388.9
+        },
+        {
+          "month": "2026-01",
+          "volume_ml": 2784828.5
+        },
+        {
+          "month": "2026-02",
+          "volume_ml": 2654509.1
+        },
+        {
+          "month": "2026-03",
+          "volume_ml": 2509351.2
+        },
+        {
+          "month": "2026-04",
+          "volume_ml": 2498141.4
+        },
+        {
+          "month": "2026-05",
+          "volume_ml": 2511437.0
+        },
+        {
+          "month": "2026-06",
+          "volume_ml": 2559043.7
+        },
+        {
+          "month": "2026-07",
+          "volume_ml": 2688152.2
+        },
+        {
+          "month": "2026-08",
+          "volume_ml": 2800908.8
+        },
+        {
+          "month": "2026-09",
+          "volume_ml": 2944382.3
+        },
+        {
+          "month": "2026-10",
+          "volume_ml": 3022573.1
+        },
+        {
+          "month": "2026-11",
+          "volume_ml": 3060466.3
+        }
+      ]
+    },
+    "hume": {
+      "id": "hume",
+      "station_no": "sp-o10510",
+      "name": "Lake Hume",
+      "river": "River Murray",
+      "capacity_ml": 3005000,
+      "arm": "murray",
+      "volume_ml": 2485054.0,
+      "percent_full": 82.7,
+      "timestamp": "2026-11-29T08:00:01.000+10:00",
+      "ts_name": "ObsPOR.Merged.AsStored.1",
+      "history": [
+        {
+          "month": "2024-12",
+          "volume_ml": 1764630.2
+        },
+        {
+          "month": "2025-01",
+          "volume_ml": 1456430.6
+        },
+        {
+          "month": "2025-02",
+          "volume_ml": 1157095.0
+        },
+        {
+          "month": "2025-03",
+          "volume_ml": 857091.1
+        },
+        {
+          "month": "2025-04",
+          "volume_ml": 720601.9
+        },
+        {
+          "month": "2025-05",
+          "volume_ml": 712165.0
+        },
+        {
+          "month": "2025-06",
+          "volume_ml": 1000535.9
+        },
+        {
+          "month": "2025-07",
+          "volume_ml": 1269342.8
+        },
+        {
+          "month": "2025-08",
+          "volume_ml": 1528922.0
+        },
+        {
+          "month": "2025-09",
+          "volume_ml": 1685731.7
+        },
+        {
+          "month": "2025-10",
+          "volume_ml": 1561256.4
+        },
+        {
+          "month": "2025-11",
+          "volume_ml": 1405965.5
+        },
+        {
+          "month": "2025-12",
+          "volume_ml": 1215701.8
+        },
+        {
+          "month": "2026-01",
+          "volume_ml": 981696.2
+        },
+        {
+          "month": "2026-02",
+          "volume_ml": 793177.5
+        },
+        {
+          "month": "2026-03",
+          "volume_ml": 805066.4
+        },
+        {
+          "month": "2026-04",
+          "volume_ml": 741327.8
+        },
+        {
+          "month": "2026-05",
+          "volume_ml": 675500.0
+        },
+        {
+          "month": "2026-06",
+          "volume_ml": 895112.4
+        },
+        {
+          "month": "2026-07",
+          "volume_ml": 1433472.5
+        },
+        {
+          "month": "2026-08",
+          "volume_ml": 1990646.0
+        },
+        {
+          "month": "2026-09",
+          "volume_ml": 2514421.2
+        },
+        {
+          "month": "2026-10",
+          "volume_ml": 2616573.8
+        },
+        {
+          "month": "2026-11",
+          "volume_ml": 2492337.0
+        }
+      ]
+    },
+    "mulwala": {
+      "id": "mulwala",
+      "station_no": "sp-o10814",
+      "name": "Lake Mulwala",
+      "river": "Yarrawonga Weir",
+      "capacity_ml": 117500,
+      "arm": "murray",
+      "volume_ml": 116486.8,
+      "percent_full": 99.1,
+      "timestamp": "2026-11-29T14:30:05.000+10:00",
+      "ts_name": "PR02QaQc.Merged.AsStored.1",
+      "history": [
+        {
+          "month": "2024-12",
+          "volume_ml": 111836.7
+        },
+        {
+          "month": "2025-01",
+          "volume_ml": 113221.5
+        },
+        {
+          "month": "2025-02",
+          "volume_ml": 112564.6
+        },
+        {
+          "month": "2025-03",
+          "volume_ml": 112527.2
+        },
+        {
+          "month": "2025-04",
+          "volume_ml": 110612.2
+        },
+        {
+          "month": "2025-05",
+          "volume_ml": 109258.4
+        },
+        {
+          "month": "2025-06",
+          "volume_ml": 109053.0
+        },
+        {
+          "month": "2025-07",
+          "volume_ml": 110481.2
+        },
+        {
+          "month": "2025-08",
+          "volume_ml": 109147.9
+        },
+        {
+          "month": "2025-09",
+          "volume_ml": 111738.8
+        },
+        {
+          "month": "2025-10",
+          "volume_ml": 111744.6
+        },
+        {
+          "month": "2025-11",
+          "volume_ml": 110370.8
+        },
+        {
+          "month": "2025-12",
+          "volume_ml": 112082.9
+        },
+        {
+          "month": "2026-01",
+          "volume_ml": 113808.8
+        },
+        {
+          "month": "2026-02",
+          "volume_ml": 111991.5
+        },
+        {
+          "month": "2026-03",
+          "volume_ml": 113301.3
+        },
+        {
+          "month": "2026-04",
+          "volume_ml": 110438.7
+        },
+        {
+          "month": "2026-05",
+          "volume_ml": 111104.8
+        },
+        {
+          "month": "2026-06",
+          "volume_ml": 111896.6
+        },
+        {
+          "month": "2026-07",
+          "volume_ml": 110214.4
+        },
+        {
+          "month": "2026-08",
+          "volume_ml": 110341.6
+        },
+        {
+          "month": "2026-09",
+          "volume_ml": 109658.5
+        },
+        {
+          "month": "2026-10",
+          "volume_ml": 109290.8
+        },
+        {
+          "month": "2026-11",
+          "volume_ml": 112074.0
+        }
+      ]
+    },
+    "buffalo": {
+      "id": "buffalo",
+      "station_no": "sp-o10109",
+      "name": "Lake Buffalo",
+      "river": "Buffalo River",
+      "capacity_ml": 23504,
+      "arm": "ovens",
+      "volume_ml": 22767.2,
+      "percent_full": 96.9,
+      "timestamp": "2026-11-28T20:30:01.000+10:00",
+      "ts_name": "DMQaQc.Auto.AsStored.1",
+      "history": [
+        {
+          "month": "2024-12",
+          "volume_ml": 23199.2
+        },
+        {
+          "month": "2025-01",
+          "volume_ml": 23086.3
+        },
+        {
+          "month": "2025-02",
+          "volume_ml": 21122.3
+        },
+        {
+          "month": "2025-03",
+          "volume_ml": 19120.2
+        },
+        {
+          "month": "2025-04",
+          "volume_ml": 15413.3
+        },
+        {
+          "month": "2025-05",
+          "volume_ml": 12524.6
+        },
+        {
+          "month": "2025-06",
+          "volume_ml": 14139.4
+        },
+        {
+          "month": "2025-07",
+          "volume_ml": 18755.6
+        },
+        {
+          "month": "2025-08",
+          "volume_ml": 19069.6
+        },
+        {
+          "month": "2025-09",
+          "volume_ml": 18666.3
+        },
+        {
+          "month": "2025-10",
+          "volume_ml": 22321.7
+        },
+        {
+          "month": "2025-11",
+          "volume_ml": 23253.1
+        },
+        {
+          "month": "2025-12",
+          "volume_ml": 23293.7
+        },
+        {
+          "month": "2026-01",
+          "volume_ml": 23206.3
+        },
+        {
+          "month": "2026-02",
+          "volume_ml": 20846.3
+        },
+        {
+          "month": "2026-03",
+          "volume_ml": 18782.4
+        },
+        {
+          "month": "2026-04",
+          "volume_ml": 15527.4
+        },
+        {
+          "month": "2026-05",
+          "volume_ml": 13373.0
+        },
+        {
+          "month": "2026-06",
+          "volume_ml": 14357.9
+        },
+        {
+          "month": "2026-07",
+          "volume_ml": 15547.4
+        },
+        {
+          "month": "2026-08",
+          "volume_ml": 15283.6
+        },
+        {
+          "month": "2026-09",
+          "volume_ml": 16258.6
+        },
+        {
+          "month": "2026-10",
+          "volume_ml": 22623.0
+        },
+        {
+          "month": "2026-11",
+          "volume_ml": 23164.9
+        }
+      ]
+    },
+    "william_hovell": {
+      "id": "william_hovell",
+      "station_no": "sp-o11590",
+      "name": "Lake William Hovell",
+      "river": "King River",
+      "capacity_ml": 13690,
+      "arm": "ovens",
+      "volume_ml": 14056.0,
+      "percent_full": 102.7,
+      "timestamp": "2026-11-29T14:25:08.000+10:00",
+      "ts_name": "DMQaQc.Auto.AsStored.1",
+      "history": [
+        {
+          "month": "2024-12",
+          "volume_ml": 13807.0
+        },
+        {
+          "month": "2025-01",
+          "volume_ml": 13443.6
+        },
+        {
+          "month": "2025-02",
+          "volume_ml": 11950.8
+        },
+        {
+          "month": "2025-03",
+          "volume_ml": 9916.7
+        },
+        {
+          "month": "2025-04",
+          "volume_ml": 7863.3
+        },
+        {
+          "month": "2025-05",
+          "volume_ml": 5901.8
+        },
+        {
+          "month": "2025-06",
+          "volume_ml": 5539.0
+        },
+        {
+          "month": "2025-07",
+          "volume_ml": 11490.3
+        },
+        {
+          "month": "2025-08",
+          "volume_ml": 13740.7
+        },
+        {
+          "month": "2025-09",
+          "volume_ml": 13757.3
+        },
+        {
+          "month": "2025-10",
+          "volume_ml": 13673.1
+        },
+        {
+          "month": "2025-11",
+          "volume_ml": 13641.1
+        },
+        {
+          "month": "2025-12",
+          "volume_ml": 13697.8
+        },
+        {
+          "month": "2026-01",
+          "volume_ml": 13197.8
+        },
+        {
+          "month": "2026-02",
+          "volume_ml": 10960.8
+        },
+        {
+          "month": "2026-03",
+          "volume_ml": 10051.8
+        },
+        {
+          "month": "2026-04",
+          "volume_ml": 9704.9
+        },
+        {
+          "month": "2026-05",
+          "volume_ml": 11694.4
+        },
+        {
+          "month": "2026-06",
+          "volume_ml": 13828.8
+        },
+        {
+          "month": "2026-07",
+          "volume_ml": 14012.5
+        },
+        {
+          "month": "2026-08",
+          "volume_ml": 13983.0
+        },
+        {
+          "month": "2026-09",
+          "volume_ml": 13785.0
+        },
+        {
+          "month": "2026-10",
+          "volume_ml": 13654.3
+        },
+        {
+          "month": "2026-11",
+          "volume_ml": 13689.0
+        }
+      ]
+    }
+  },
+  "flows": {
+    "jingellic": {
+      "id": "jingellic",
+      "name": "Murray @ Jingellic",
+      "arm": "murray",
+      "station_no": "401201",
+      "flow_mld": 5978.5,
+      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "colemans": {
+      "id": "colemans",
+      "name": "Mitta @ Colemans",
+      "arm": "murray",
+      "station_no": "401211",
+      "flow_mld": 217.8,
+      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "tallandoon": {
+      "id": "tallandoon",
+      "name": "Mitta @ Tallandoon",
+      "arm": "murray",
+      "station_no": "401204",
+      "flow_mld": 1979.6,
+      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "heywoods": {
+      "id": "heywoods",
+      "name": "Murray @ Heywoods",
+      "arm": "murray",
+      "station_no": "409016",
+      "flow_mld": 882.7,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "doctors_point": {
+      "id": "doctors_point",
+      "name": "Murray @ Doctors Pt",
+      "arm": "murray",
+      "station_no": "409017",
+      "flow_mld": 6393.9,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "corowa": {
+      "id": "corowa",
+      "name": "Murray @ Corowa",
+      "arm": "murray",
+      "station_no": "409002",
+      "flow_mld": 6017.4,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "yarrawonga_ds": {
+      "id": "yarrawonga_ds",
+      "name": "Murray @ Yarrawonga",
+      "arm": "murray",
+      "station_no": "409025",
+      "flow_mld": 9567.0,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "yarrawonga_ch": {
+      "id": "yarrawonga_ch",
+      "name": "Yarrawonga Main Ch",
+      "arm": "canal",
+      "station_no": "409710",
+      "flow_mld": 68.1,
+      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "mulwala_canal": {
+      "id": "mulwala_canal",
+      "name": "Mulwala Canal (NSW)",
+      "arm": "canal",
+      "station_no": "409026",
+      "flow_mld": null,
+      "timestamp": null,
+      "source": "OFFLINE"
+    },
+    "buffalo_ds": {
+      "id": "buffalo_ds",
+      "name": "Buffalo @ Buffalo",
+      "arm": "ovens",
+      "station_no": "403220",
+      "flow_mld": 3664.5,
+      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "cheshunt": {
+      "id": "cheshunt",
+      "name": "King @ Cheshunt",
+      "arm": "ovens",
+      "station_no": "403227",
+      "flow_mld": 2169.2,
+      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "wangaratta": {
+      "id": "wangaratta",
+      "name": "Ovens @ Wangaratta",
+      "arm": "ovens",
+      "station_no": "403200",
+      "flow_mld": 0.0,
+      "timestamp": "2026-11-29T10:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "peechelba": {
+      "id": "peechelba",
+      "name": "Ovens @ Peechelba",
+      "arm": "ovens",
+      "station_no": "403241",
+      "flow_mld": 3404.3,
+      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    }
+  }
+}

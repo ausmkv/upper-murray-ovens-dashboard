@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.bak
+*.bak2
+discover.py
+verification.py
+patch_*.py
+_site/
+.DS_Store
