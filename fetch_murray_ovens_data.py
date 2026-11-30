@@ -29,6 +29,7 @@ FLOW_GAUGES = [
     {"id": "colemans", "wmis": "401211", "bom": "401211", "name": "Mitta @ Colemans", "arm": "murray"},
     {"id": "tallandoon", "wmis": "401204", "bom": "401204", "name": "Mitta @ Tallandoon", "arm": "murray"},
     {"id": "heywoods", "wmis": "409016", "bom": "409016", "name": "Murray @ Heywoods", "arm": "murray"},
+    {"id": "kiewa", "wmis": "402205", "bom": "402205", "name": "Kiewa @ Bandiana", "arm": "murray"},
     {"id": "doctors_point", "wmis": "409017", "bom": "409017", "name": "Murray @ Doctors Pt", "arm": "murray"},
     {"id": "corowa", "wmis": "409002", "bom": "409002", "name": "Murray @ Corowa", "arm": "murray"},
     {"id": "yarrawonga_ds", "wmis": "409025", "bom": "409025", "name": "Murray @ Yarrawonga", "arm": "murray"},
