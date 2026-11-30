@@ -25,6 +25,7 @@ STORAGES = [
 
 FLOW_GAUGES = [
     {"id": "jingellic", "wmis": "401201", "bom": "401201", "name": "Murray @ Jingellic", "arm": "murray"},
+    {"id": "hinnomunjie", "wmis": "401203", "bom": "401203", "name": "Mitta @ Hinnomunjie", "arm": "murray"},
     {"id": "colemans", "wmis": "401211", "bom": "401211", "name": "Mitta @ Colemans", "arm": "murray"},
     {"id": "tallandoon", "wmis": "401204", "bom": "401204", "name": "Mitta @ Tallandoon", "arm": "murray"},
     {"id": "heywoods", "wmis": "409016", "bom": "409016", "name": "Murray @ Heywoods", "arm": "murray"},
@@ -33,6 +34,7 @@ FLOW_GAUGES = [
     {"id": "yarrawonga_ds", "wmis": "409025", "bom": "409025", "name": "Murray @ Yarrawonga", "arm": "murray"},
     {"id": "yarrawonga_ch", "wmis": "409710", "bom": "409710", "name": "Yarrawonga Main Ch", "arm": "canal"},
     {"id": "mulwala_canal", "wmis": "409026", "bom": "409026", "name": "Mulwala Canal (NSW)", "arm": "canal"},
+    {"id": "abbeyard", "wmis": "403222", "bom": "403222", "name": "Buffalo @ Abbeyard", "arm": "ovens"},
     {"id": "buffalo_ds", "wmis": "403220", "bom": "403220", "name": "Buffalo @ Buffalo", "arm": "ovens"},
     {"id": "cheshunt", "wmis": "403227", "bom": "403227", "name": "King @ Cheshunt", "arm": "ovens"},
     {"id": "wangaratta", "wmis": "403200", "bom": "403200", "name": "Ovens @ Wangaratta", "arm": "ovens"},

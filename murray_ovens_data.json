@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-30T11:22:10.306608+00:00",
+  "generated_utc": "2026-11-30T22:15:29.442979+00:00",
   "storages": {
     "dartmouth": {
       "id": "dartmouth",
@@ -8,11 +8,11 @@
       "river": "Mitta Mitta River",
       "capacity_ml": 3856000,
       "arm": "murray",
-      "volume_ml": 3092513.8,
-      "percent_full": 80.2,
+      "volume_ml": 3099332.9,
+      "percent_full": 80.4,
       "delta_7d_pct": 0.7,
-      "net_7d_mld": 3615.0,
-      "timestamp": "2026-11-29T13:00:00.000+10:00",
+      "net_7d_mld": 3905.0,
+      "timestamp": "2026-11-30T13:00:00.000+10:00",
       "ts_name": "Harmonised.Provisionalbest.AsStored.1",
       "trend_12m": [
         {
@@ -84,11 +84,11 @@
       "river": "River Murray",
       "capacity_ml": 3005000,
       "arm": "murray",
-      "volume_ml": 2485054.0,
-      "percent_full": 82.7,
-      "delta_7d_pct": 1.0,
-      "net_7d_mld": 4325.1,
-      "timestamp": "2026-11-29T08:00:01.000+10:00",
+      "volume_ml": 2501083.0,
+      "percent_full": 83.2,
+      "delta_7d_pct": 1.5,
+      "net_7d_mld": 6564.0,
+      "timestamp": "2026-11-30T08:30:01.000+10:00",
       "ts_name": "ObsPOR.Merged.AsStored.1",
       "trend_12m": [
         {
@@ -148,7 +148,7 @@
         },
         {
           "label": "Nov",
-          "current_pct": 82.9,
+          "current_pct": 83.0,
           "prior_pct": 46.8
         }
       ]
@@ -160,11 +160,11 @@
       "river": "Yarrawonga Weir",
       "capacity_ml": 117500,
       "arm": "murray",
-      "volume_ml": 116486.8,
-      "percent_full": 99.1,
-      "delta_7d_pct": 3.5,
-      "net_7d_mld": 581.3,
-      "timestamp": "2026-11-29T14:30:05.000+10:00",
+      "volume_ml": 115126.0,
+      "percent_full": 98.0,
+      "delta_7d_pct": 2.8,
+      "net_7d_mld": 477.4,
+      "timestamp": "2026-11-30T14:30:05.000+10:00",
       "ts_name": "PR02QaQc.Merged.AsStored.1",
       "trend_12m": [
         {
@@ -224,7 +224,7 @@
         },
         {
           "label": "Nov",
-          "current_pct": 95.4,
+          "current_pct": 95.5,
           "prior_pct": 93.9
         }
       ]
@@ -236,11 +236,11 @@
       "river": "Buffalo River",
       "capacity_ml": 23504,
       "arm": "ovens",
-      "volume_ml": 22767.2,
-      "percent_full": 96.9,
-      "delta_7d_pct": -1.8,
-      "net_7d_mld": -61.3,
-      "timestamp": "2026-11-28T20:30:01.000+10:00",
+      "volume_ml": 22423.5,
+      "percent_full": 95.4,
+      "delta_7d_pct": -3.7,
+      "net_7d_mld": -125.0,
+      "timestamp": "2026-11-30T08:00:00.000+10:00",
       "ts_name": "DMQaQc.Auto.AsStored.1",
       "trend_12m": [
         {
@@ -300,7 +300,7 @@
         },
         {
           "label": "Nov",
-          "current_pct": 98.6,
+          "current_pct": 98.4,
           "prior_pct": 98.9
         }
       ]
@@ -312,11 +312,11 @@
       "river": "King River",
       "capacity_ml": 13690,
       "arm": "ovens",
-      "volume_ml": 14056.0,
-      "percent_full": 102.7,
-      "delta_7d_pct": 2.6,
-      "net_7d_mld": 50.0,
-      "timestamp": "2026-11-29T14:25:08.000+10:00",
+      "volume_ml": 13921.5,
+      "percent_full": 101.7,
+      "delta_7d_pct": 1.8,
+      "net_7d_mld": 35.2,
+      "timestamp": "2026-11-30T14:25:07.000+10:00",
       "ts_name": "DMQaQc.Auto.AsStored.1",
       "trend_12m": [
         {
@@ -376,7 +376,7 @@
         },
         {
           "label": "Nov",
-          "current_pct": 100.0,
+          "current_pct": 100.1,
           "prior_pct": 99.6
         }
       ]
@@ -388,8 +388,17 @@
       "name": "Murray @ Jingellic",
       "arm": "murray",
       "station_no": "401201",
-      "flow_mld": 5978.5,
-      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "flow_mld": 10795.1,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
+    "hinnomunjie": {
+      "id": "hinnomunjie",
+      "name": "Mitta @ Hinnomunjie",
+      "arm": "murray",
+      "station_no": "401203",
+      "flow_mld": 5671.0,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
       "source": "BOM KISTERS"
     },
     "colemans": {
@@ -397,8 +406,8 @@
       "name": "Mitta @ Colemans",
       "arm": "murray",
       "station_no": "401211",
-      "flow_mld": 217.8,
-      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "flow_mld": 217.0,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
       "source": "BOM KISTERS"
     },
     "tallandoon": {
@@ -406,8 +415,8 @@
       "name": "Mitta @ Tallandoon",
       "arm": "murray",
       "station_no": "401204",
-      "flow_mld": 1979.6,
-      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "flow_mld": 2958.1,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
       "source": "BOM KISTERS"
     },
     "heywoods": {
@@ -464,13 +473,22 @@
       "timestamp": null,
       "source": "OFFLINE"
     },
+    "abbeyard": {
+      "id": "abbeyard",
+      "name": "Buffalo @ Abbeyard",
+      "arm": "ovens",
+      "station_no": "403222",
+      "flow_mld": 1614.2,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
+      "source": "BOM KISTERS"
+    },
     "buffalo_ds": {
       "id": "buffalo_ds",
       "name": "Buffalo @ Buffalo",
       "arm": "ovens",
       "station_no": "403220",
-      "flow_mld": 3664.5,
-      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "flow_mld": 5155.7,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
       "source": "BOM KISTERS"
     },
     "cheshunt": {
@@ -478,8 +496,8 @@
       "name": "King @ Cheshunt",
       "arm": "ovens",
       "station_no": "403227",
-      "flow_mld": 2169.2,
-      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "flow_mld": 2708.6,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
       "source": "BOM KISTERS"
     },
     "wangaratta": {
@@ -488,7 +506,7 @@
       "arm": "ovens",
       "station_no": "403200",
       "flow_mld": 0.0,
-      "timestamp": "2026-11-29T10:00:00.000+10:00",
+      "timestamp": "2026-11-30T10:00:00.000+10:00",
       "source": "BOM KISTERS"
     },
     "peechelba": {
@@ -496,8 +514,8 @@
       "name": "Ovens @ Peechelba",
       "arm": "ovens",
       "station_no": "403241",
-      "flow_mld": 3404.3,
-      "timestamp": "2026-11-28T00:00:00.000+10:00",
+      "flow_mld": 4602.4,
+      "timestamp": "2026-11-29T00:00:00.000+10:00",
       "source": "BOM KISTERS"
     }
   }
