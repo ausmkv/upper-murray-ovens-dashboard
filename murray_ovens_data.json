@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-30T22:15:29.442979+00:00",
+  "generated_utc": "2026-11-30T22:34:38.473682+00:00",
   "storages": {
     "dartmouth": {
       "id": "dartmouth",
@@ -388,36 +388,36 @@
       "name": "Murray @ Jingellic",
       "arm": "murray",
       "station_no": "401201",
-      "flow_mld": 10795.1,
-      "timestamp": "2026-11-29T00:00:00.000+10:00",
-      "source": "BOM KISTERS"
+      "flow_mld": 6290.1,
+      "timestamp": "2026-12-01T08:00:00",
+      "source": "WMIS TELEM"
     },
     "hinnomunjie": {
       "id": "hinnomunjie",
       "name": "Mitta @ Hinnomunjie",
       "arm": "murray",
       "station_no": "401203",
-      "flow_mld": 5671.0,
-      "timestamp": "2026-11-29T00:00:00.000+10:00",
-      "source": "BOM KISTERS"
+      "flow_mld": 2596.7,
+      "timestamp": "2026-12-01T08:00:00",
+      "source": "WMIS TELEM"
     },
     "colemans": {
       "id": "colemans",
       "name": "Mitta @ Colemans",
       "arm": "murray",
       "station_no": "401211",
-      "flow_mld": 217.0,
-      "timestamp": "2026-11-29T00:00:00.000+10:00",
-      "source": "BOM KISTERS"
+      "flow_mld": 1120.9,
+      "timestamp": "2026-12-01T08:00:00",
+      "source": "WMIS TELEM"
     },
     "tallandoon": {
       "id": "tallandoon",
       "name": "Mitta @ Tallandoon",
       "arm": "murray",
       "station_no": "401204",
-      "flow_mld": 2958.1,
-      "timestamp": "2026-11-29T00:00:00.000+10:00",
-      "source": "BOM KISTERS"
+      "flow_mld": 2193.1,
+      "timestamp": "2026-12-01T07:00:00",
+      "source": "WMIS TELEM"
     },
     "heywoods": {
       "id": "heywoods",
@@ -460,9 +460,9 @@
       "name": "Yarrawonga Main Ch",
       "arm": "canal",
       "station_no": "409710",
-      "flow_mld": 68.1,
-      "timestamp": "2026-11-28T00:00:00.000+10:00",
-      "source": "BOM KISTERS"
+      "flow_mld": 72.1,
+      "timestamp": "2026-12-01T08:00:00",
+      "source": "WMIS TELEM"
     },
     "mulwala_canal": {
       "id": "mulwala_canal",
@@ -478,45 +478,54 @@
       "name": "Buffalo @ Abbeyard",
       "arm": "ovens",
       "station_no": "403222",
-      "flow_mld": 1614.2,
-      "timestamp": "2026-11-29T00:00:00.000+10:00",
-      "source": "BOM KISTERS"
+      "flow_mld": 843.9,
+      "timestamp": "2026-12-01T08:00:00",
+      "source": "WMIS TELEM"
     },
     "buffalo_ds": {
       "id": "buffalo_ds",
       "name": "Buffalo @ Buffalo",
       "arm": "ovens",
       "station_no": "403220",
-      "flow_mld": 5155.7,
-      "timestamp": "2026-11-29T00:00:00.000+10:00",
-      "source": "BOM KISTERS"
+      "flow_mld": 1755.9,
+      "timestamp": "2026-12-01T08:00:00",
+      "source": "WMIS TELEM"
     },
     "cheshunt": {
       "id": "cheshunt",
       "name": "King @ Cheshunt",
       "arm": "ovens",
       "station_no": "403227",
-      "flow_mld": 2708.6,
-      "timestamp": "2026-11-29T00:00:00.000+10:00",
-      "source": "BOM KISTERS"
+      "flow_mld": 1220.0,
+      "timestamp": "2026-12-01T08:00:00",
+      "source": "WMIS TELEM"
     },
-    "wangaratta": {
-      "id": "wangaratta",
-      "name": "Ovens @ Wangaratta",
+    "rocky_point": {
+      "id": "rocky_point",
+      "name": "Ovens @ Rocky Point",
       "arm": "ovens",
-      "station_no": "403200",
-      "flow_mld": 0.0,
-      "timestamp": "2026-11-30T10:00:00.000+10:00",
-      "source": "BOM KISTERS"
+      "station_no": "403230",
+      "flow_mld": 5047.7,
+      "timestamp": "2026-12-01T08:00:00",
+      "source": "WMIS TELEM"
+    },
+    "docker_rd": {
+      "id": "docker_rd",
+      "name": "King @ Docker Rd",
+      "arm": "ovens",
+      "station_no": "403223",
+      "flow_mld": 2191.7,
+      "timestamp": "2026-12-01T08:00:00",
+      "source": "WMIS TELEM"
     },
     "peechelba": {
       "id": "peechelba",
       "name": "Ovens @ Peechelba",
       "arm": "ovens",
       "station_no": "403241",
-      "flow_mld": 4602.4,
-      "timestamp": "2026-11-29T00:00:00.000+10:00",
-      "source": "BOM KISTERS"
+      "flow_mld": 10453.2,
+      "timestamp": "2026-12-01T07:00:00",
+      "source": "WMIS TELEM"
     }
   }
 }

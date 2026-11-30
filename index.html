@@ -189,10 +189,11 @@
             <path id="line-corowa" d="M 420 95 L 275 95 L 275 185" fill="none" stroke="#38bdf8" stroke-width="4.5" class="flow-line" />
 
             <!-- Ovens & King Arm (Bottom-Right -> West into Mulwala) -->
-            <path id="line-buffalo_ds" d="M 670 400 L 555 400 L 555 435" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
-            <path id="line-cheshunt" d="M 670 492 L 555 492 L 555 435" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
-            <path id="line-wangaratta" d="M 555 435 L 405 435" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
-            <path id="line-peechelba" d="M 405 435 L 275 435 L 275 275" fill="none" stroke="#34d399" stroke-width="4" class="flow-line" />
+            <path id="line-buffalo_ds" d="M 670 400 L 555 400" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
+            <path id="line-rocky_point" d="M 555 400 L 420 400 L 420 435" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
+            <path id="line-cheshunt" d="M 670 492 L 555 492" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
+            <path id="line-docker_rd" d="M 555 492 L 420 492 L 420 435" fill="none" stroke="#34d399" stroke-width="3.5" class="flow-line" />
+            <path id="line-peechelba" d="M 420 435 L 275 435 L 275 275" fill="none" stroke="#34d399" stroke-width="4" class="flow-line" />
 
             <!-- Yarrawonga Outflows (West) -->
             <path id="line-yarrawonga_ds" d="M 195 230 L 35 230" fill="none" stroke="#818cf8" stroke-width="5" class="flow-line" />
@@ -312,7 +313,7 @@
       jingellic: [905, 72], hinnomunjie: [930, 272], colemans: [845, 230], tallandoon: [735, 175],
       heywoods: [595, 72], doctors_point: [475, 72], corowa: [345, 72],
       yarrawonga_ds: [115, 252], mulwala_canal: [160, 142], yarrawonga_ch: [160, 312],
-      abbeyard: [915, 378], buffalo_ds: [612, 418], cheshunt: [612, 514], wangaratta: [480, 415], peechelba: [345, 355]
+      abbeyard: [915, 378], buffalo_ds: [612, 418], rocky_point: [485, 382], cheshunt: [612, 514], docker_rd: [485, 514], peechelba: [345, 355]
     };
 
     const fmtGL = ml => ml == null ? "—" : (ml >= 10000 ? `${(ml/1000).toLocaleString(undefined,{maximumFractionDigits:1})} GL` : `${Math.round(ml).toLocaleString()} ML`);

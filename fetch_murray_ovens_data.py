@@ -37,7 +37,8 @@ FLOW_GAUGES = [
     {"id": "abbeyard", "wmis": "403222", "bom": "403222", "name": "Buffalo @ Abbeyard", "arm": "ovens"},
     {"id": "buffalo_ds", "wmis": "403220", "bom": "403220", "name": "Buffalo @ Buffalo", "arm": "ovens"},
     {"id": "cheshunt", "wmis": "403227", "bom": "403227", "name": "King @ Cheshunt", "arm": "ovens"},
-    {"id": "wangaratta", "wmis": "403200", "bom": "403200", "name": "Ovens @ Wangaratta", "arm": "ovens"},
+    {"id": "rocky_point", "wmis": "403230", "bom": "403230", "name": "Ovens @ Rocky Point", "arm": "ovens"},
+    {"id": "docker_rd", "wmis": "403223", "bom": "403223", "name": "King @ Docker Rd", "arm": "ovens"},
     {"id": "peechelba", "wmis": "403241", "bom": "403241", "name": "Ovens @ Peechelba", "arm": "ovens"},
 ]
 
@@ -59,13 +60,20 @@ def fetch_wmis_flows(site_ids):
         data = r.json()
         if data.get("error_num"):
             print(f"[WARN] WMIS error {data.get('error_num')}: {data.get('error_msg')}", file=sys.stderr)
-        for site_obj in data.get("return", {}).get("sites", []):
-            site = str(site_obj.get("site", ""))
-            traces = site_obj.get("traces") or []
-            if traces and traces[0].get("v") is not None:
-                val = float(traces[0]["v"])
-                ts = traces[0].get("t", "")
-                results[site] = {"flow_mld": round(val, 1), "timestamp": ts, "source": "WMIS TELEM"}
+        ret = data.get("return", {})
+        if isinstance(ret, dict):
+            for site, traces in ret.items():
+                if not isinstance(traces, list) or not traces:
+                    continue
+                vals = traces[0].get("values") or []
+                if vals and vals[0].get("v") not in (None, ""):
+                    val = float(vals[0]["v"])
+                    raw_t = str(vals[0].get("time", ""))
+                    if len(raw_t) >= 12:
+                        ts = f"{raw_t[0:4]}-{raw_t[4:6]}-{raw_t[6:8]}T{raw_t[8:10]}:{raw_t[10:12]}:00"
+                    else:
+                        ts = raw_t
+                    results[str(site)] = {"flow_mld": round(val, 1), "timestamp": ts, "source": "WMIS TELEM"}
     except Exception as e:
         print(f"[WARN] WMIS batch error: {e}", file=sys.stderr)
     return results
