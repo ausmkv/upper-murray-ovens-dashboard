@@ -394,7 +394,11 @@
       document.getElementById("insp-desc").textContent = m.desc;
       document.getElementById("insp-vol").textContent = fmtGL(s.volume_ml);
       document.getElementById("insp-cap").textContent = `of ${fmtGL(s.capacity_ml)}`;
-      document.getElementById("insp-pct").textContent = `${s.percent_full.toFixed(1)}%`;
+      const pctEl = document.getElementById("insp-pct");
+      pctEl.className = "text-base font-bold text-sky-400 mt-0.5";
+      pctEl.textContent = `${s.percent_full.toFixed(1)}%`;
+      document.getElementById("insp-in-val").className = "text-sm font-bold text-emerald-400 mt-0.5";
+      document.getElementById("insp-out-val").className = "text-sm font-bold text-sky-300 mt-0.5";
       document.getElementById("insp-delta").textContent = s.delta_7d_pct != null ? `${s.delta_7d_pct >= 0 ? "+" : ""}${s.delta_7d_pct.toFixed(1)}% past 7 days` : "7d delta unavailable";
 
       const inf = m.inflow(DATA);
@@ -508,18 +512,26 @@
       document.getElementById("insp-desc").textContent = `Confluence of the Ovens and King rivers. Cease-to-flow ${h.cease_to_flow_m} m; BOM Minor Flood ${h.minor_m} m.`;
       document.getElementById("insp-vol").textContent = h.height_m != null ? `${h.height_m.toFixed(2)} m` : "—";
       document.getElementById("insp-cap").textContent = trendTxt;
-      document.getElementById("insp-pct").textContent = st.label;
+      const pctEl = document.getElementById("insp-pct");
+      pctEl.className = `text-base font-bold ${st.badgeCls} mt-0.5`;
+      pctEl.textContent = st.label;
       document.getElementById("insp-delta").textContent = headroom;
       document.getElementById("insp-in-lbl").textContent = "Minor Flood Level";
-      document.getElementById("insp-in-val").textContent = `${h.minor_m.toFixed(2)} m`;
+      const inEl = document.getElementById("insp-in-val");
+      inEl.className = "text-sm font-bold text-amber-400 mt-0.5";
+      inEl.textContent = `${h.minor_m.toFixed(2)} m`;
       document.getElementById("insp-out-lbl").textContent = "Moderate / Major";
-      document.getElementById("insp-out-val").textContent = `${h.moderate_m.toFixed(2)} m / ${h.major_m.toFixed(2)} m`;
+      const outEl = document.getElementById("insp-out-val");
+      outEl.className = "text-sm font-bold mt-0.5";
+      outEl.innerHTML = `<span class="text-orange-400">${h.moderate_m.toFixed(2)} m</span> <span class="text-slate-600">/</span> <span class="text-red-400">${h.major_m.toFixed(2)} m</span>`;
 
       const hist = h.history_7d || [];
       const labels = hist.map(p => p.t.slice(5, 16));
       const vals = hist.map(p => p.h);
       const minorLine = hist.map(() => h.minor_m);
-      const maxH = Math.max(h.minor_m + 0.5, ...vals, h.height_m || 0);
+      const modLine = hist.map(() => h.moderate_m);
+      const majLine = hist.map(() => h.major_m);
+      const maxH = Math.max(h.major_m + 0.3, ...vals, h.height_m || 0);
       const minH = Math.min(h.cease_to_flow_m, ...vals, h.height_m || h.cease_to_flow_m);
 
       if (chartInstance) chartInstance.destroy();
@@ -556,7 +568,9 @@
               fill: true,
               tension: 0.3
             },
-            { label: `Minor Flood (${h.minor_m} m)`, data: minorLine, borderColor: "#f97316", borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, fill: false }
+            { label: `Minor (${h.minor_m} m)`, data: minorLine, borderColor: "#f59e0b", borderDash: [5, 4], borderWidth: 1.4, pointRadius: 0, fill: false },
+            { label: `Moderate (${h.moderate_m} m)`, data: modLine, borderColor: "#f97316", borderDash: [5, 4], borderWidth: 1.4, pointRadius: 0, fill: false },
+            { label: `Major (${h.major_m} m)`, data: majLine, borderColor: "#ef4444", borderDash: [5, 4], borderWidth: 1.4, pointRadius: 0, fill: false }
           ]
         },
         options: {

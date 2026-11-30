@@ -241,6 +241,43 @@ def fetch_wmis_heights(site_ids):
     return results
 
 
+def fetch_wmis_height_history(site_id, days=7):
+    """Fetch live 7-day 2-hourly river height history (m) directly from WMIS TELEM."""
+    now_dt = datetime.now(timezone.utc) + timedelta(hours=11)  # AEDT approx
+    start_str = (now_dt - timedelta(days=days)).strftime("%Y%m%d%H%M%S")
+    end_str = (now_dt + timedelta(hours=2)).strftime("%Y%m%d%H%M%S")
+    payload = {
+        "function": "get_ts_traces",
+        "version": "2",
+        "params": {
+            "site_list": str(site_id),
+            "datasource": "TELEM",
+            "varfrom": "100.00",
+            "varto": "100.00",
+            "start_time": start_str,
+            "end_time": end_str,
+            "data_type": "mean",
+            "interval": "hour",
+            "multiplier": "2",
+        },
+    }
+    try:
+        r = requests.post(WMIS_URL, data=json.dumps(payload), headers={"Content-Type": "application/json"}, timeout=30)
+        traces = r.json().get("return", {}).get("traces", [])
+        if traces and traces[0].get("trace"):
+            pts = []
+            for p in traces[0]["trace"]:
+                v = p.get("v")
+                t = str(p.get("t", ""))
+                if v not in (None, "") and len(t) >= 12:
+                    ts = f"{t[0:4]}-{t[4:6]}-{t[6:8]} {t[8:10]}:{t[10:12]}"
+                    pts.append({"t": ts, "h": round(float(v), 2)})
+            return pts
+    except Exception as e:
+        print(f"[WARN] WMIS height history failed for {site_id}: {e}", file=sys.stderr)
+    return []
+
+
 def fetch_bom_height_history(station_no, days=7):
     """Fetch 7-day river height history (m) from BOM KISTERS Water Course Level."""
     try:
@@ -308,7 +345,7 @@ def main():
     heights = {}
     for h in HEIGHT_GAUGES:
         rec = h_map.get(h["wmis"])
-        hist = fetch_bom_height_history(h["bom"], days=7)
+        hist = fetch_wmis_height_history(h["wmis"], days=7) or fetch_bom_height_history(h["bom"], days=7)
         cur_h = rec["height_m"] if rec else (hist[-1]["h"] if hist else None)
         heights[h["id"]] = {
             **h,
