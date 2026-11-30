@@ -238,12 +238,12 @@
           <!-- 2x2 Metrics -->
           <div class="grid grid-cols-2 gap-2.5">
             <div class="bg-[#070d19] border border-slate-800/90 rounded-lg p-2.5">
-              <div class="text-[11px] text-slate-400">Current Volume</div>
+              <div id="insp-vol-lbl" class="text-[11px] text-slate-400">Current Volume</div>
               <div id="insp-vol" class="text-base font-bold text-white mt-0.5">—</div>
               <div id="insp-cap" class="text-[11px] text-slate-500">—</div>
             </div>
             <div class="bg-[#070d19] border border-slate-800/90 rounded-lg p-2.5">
-              <div class="text-[11px] text-slate-400">Storage Level</div>
+              <div id="insp-pct-lbl" class="text-[11px] text-slate-400">Storage Level</div>
               <div id="insp-pct" class="text-base font-bold text-sky-400 mt-0.5">—</div>
               <div id="insp-delta" class="text-[11px] text-emerald-400">—</div>
             </div>
@@ -260,8 +260,8 @@
           <!-- 12-Month Current vs Prior Year Chart -->
           <div class="flex-1 flex flex-col min-h-[190px]">
             <div class="flex items-center justify-between text-[11px] mb-1.5">
-              <span class="font-semibold uppercase tracking-wider text-slate-400">12-Month Storage Trend (%)</span>
-              <span class="text-slate-500">Current vs Prior Year</span>
+              <span id="insp-chart-title" class="font-semibold uppercase tracking-wider text-slate-400">12-Month Storage Trend (%)</span>
+              <span id="insp-chart-sub" class="text-slate-500">Current vs Prior Year</span>
             </div>
             <div class="flex-1 relative min-h-[170px] bg-[#070d19] border border-slate-800/80 rounded-lg p-2">
               <canvas id="insp-chart"></canvas>
@@ -385,6 +385,10 @@
       if (!s || !m) return;
 
       document.getElementById("insp-cat").textContent = m.cat;
+      document.getElementById("insp-vol-lbl").textContent = "Current Volume";
+      document.getElementById("insp-pct-lbl").textContent = "Storage Level";
+      document.getElementById("insp-chart-title").textContent = "12-Month Storage Trend (%)";
+      document.getElementById("insp-chart-sub").textContent = "Current vs Prior Year";
       document.getElementById("insp-bom-pill").textContent = `BOM ${s.station_no} · ${(s.timestamp || "").slice(0, 10)}`;
       document.getElementById("insp-title").textContent = s.name;
       document.getElementById("insp-desc").textContent = m.desc;
@@ -495,6 +499,10 @@
       const trendTxt = h.trend === "1" ? "Rising ↑" : h.trend === "-1" ? "Falling ↓" : "Steady →";
 
       document.getElementById("insp-cat").textContent = "RIVER HEIGHT & FLOOD MONITOR";
+      document.getElementById("insp-vol-lbl").textContent = "Current River Height";
+      document.getElementById("insp-pct-lbl").textContent = "Flood Status";
+      document.getElementById("insp-chart-title").textContent = "7-Day River Height (m)";
+      document.getElementById("insp-chart-sub").textContent = `vs Minor Flood (${h.minor_m.toFixed(2)} m)`;
       document.getElementById("insp-bom-pill").textContent = `WMIS ${h.wmis} · ${(h.timestamp || "").slice(0, 16).replace("T", " ")}`;
       document.getElementById("insp-title").textContent = h.name;
       document.getElementById("insp-desc").textContent = `Confluence of the Ovens and King rivers. Cease-to-flow ${h.cease_to_flow_m} m; BOM Minor Flood ${h.minor_m} m.`;
@@ -520,7 +528,34 @@
         data: {
           labels,
           datasets: [
-            { label: "River Height (m)", data: vals, borderColor: st.stroke, backgroundColor: "rgba(245,158,11,0.12)", borderWidth: 2.2, pointRadius: 1.5, fill: true, tension: 0.3 },
+            {
+              label: "River Height (m)",
+              data: vals,
+              borderColor: "#38bdf8",
+              backgroundColor: "rgba(56,189,248,0.08)",
+              borderWidth: 2.4,
+              pointRadius: 2,
+              pointBorderWidth: 0,
+              pointBackgroundColor: (ctx) => {
+                const v = ctx.parsed?.y;
+                if (v == null) return "#38bdf8";
+                if (v >= h.moderate_m) return "#ef4444";
+                if (v >= h.minor_m) return "#f97316";
+                if (v >= h.minor_m - 1.0) return "#f59e0b";
+                return "#38bdf8";
+              },
+              segment: {
+                borderColor: (ctx) => {
+                  const v = Math.max(ctx.p0.parsed.y, ctx.p1.parsed.y);
+                  if (v >= h.moderate_m) return "#ef4444";
+                  if (v >= h.minor_m) return "#f97316";
+                  if (v >= h.minor_m - 1.0) return "#f59e0b";
+                  return "#38bdf8";
+                }
+              },
+              fill: true,
+              tension: 0.3
+            },
             { label: `Minor Flood (${h.minor_m} m)`, data: minorLine, borderColor: "#f97316", borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, fill: false }
           ]
         },
