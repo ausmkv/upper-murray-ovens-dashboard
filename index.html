@@ -315,7 +315,7 @@
       });
       DATA = (mode === "live") ? LIVE_DATA : SCENARIOS[mode];
       if (DATA) {
-        render();
+        renderAll();
         const badge = document.getElementById("status-badge");
         if (badge && mode !== "live") {
           badge.textContent = `• Historical Snapshot · ${DATA.label}`;
