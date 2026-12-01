@@ -42,6 +42,11 @@
 
       <div class="flex items-center gap-3">
         <div id="hdr-actions" class="flex items-center gap-2">
+        <div class="inline-flex items-center rounded-lg bg-slate-900/90 border border-slate-700/80 p-0.5 text-xs font-medium" role="group" aria-label="Scenario Mode">
+          <button id="mode-live" onclick="setMode('live')" class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/40 transition">Live / Current</button>
+          <button id="mode-wet_spring" onclick="setMode('wet_spring')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 border border-transparent transition">Wet Spring</button>
+          <button id="mode-dry_summer" onclick="setMode('dry_summer')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 border border-transparent transition">Dry Summer</button>
+        </div>
           <button id="btn-refresh" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition">↻ Refresh</button>
           <button id="btn-export" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition">↓ Export HTML</button>
         </div>
@@ -279,6 +284,44 @@
 
   <script>
     let DATA = null;
+    let LIVE_DATA = null;
+    let SCENARIOS = null;
+    let CURRENT_MODE = "live";
+
+    async function ensureScenarios() {
+      if (SCENARIOS) return SCENARIOS;
+      try {
+        const res = await fetch("./murray_ovens_scenarios.json?t=" + Date.now());
+        if (res.ok) SCENARIOS = await res.json();
+      } catch (e) { console.warn("Scenarios load failed", e); }
+      return SCENARIOS;
+    }
+
+    async function setMode(mode) {
+      if (mode !== "live") {
+        await ensureScenarios();
+        if (!SCENARIOS || !SCENARIOS[mode]) return;
+      }
+      CURRENT_MODE = mode;
+      const styles = {
+        live: "px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/40 transition",
+        wet_spring: "px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition",
+        dry_summer: "px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 transition",
+        idle: "px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 border border-transparent transition",
+      };
+      ["live", "wet_spring", "dry_summer"].forEach(m => {
+        const el = document.getElementById("mode-" + m);
+        if (el) el.className = (m === mode) ? styles[m] : styles.idle;
+      });
+      DATA = (mode === "live") ? LIVE_DATA : SCENARIOS[mode];
+      if (DATA) {
+        render();
+        const badge = document.getElementById("status-badge");
+        if (badge && mode !== "live") {
+          badge.textContent = `• Historical Snapshot · ${DATA.label}`;
+        }
+      }
+    }
     let SELECTED_ID = "dartmouth";
     let chartInstance = null;
 
@@ -647,7 +690,7 @@
         return;
       }
       const res = await fetch(`murray_ovens_data.json?t=${Date.now()}`);
-      DATA = await res.json();
+      LIVE_DATA = await res.json(); DATA = LIVE_DATA; CURRENT_MODE = "live";
       renderAll();
     }
 

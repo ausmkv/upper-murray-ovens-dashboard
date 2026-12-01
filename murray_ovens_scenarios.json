@@ -1,0 +1,1842 @@
+{
+  "wet_spring": {
+    "label": "Wet Spring \u00b7 Oct 2022",
+    "snapshot_date": "2022-10-14",
+    "storages": {
+      "dartmouth": {
+        "id": "dartmouth",
+        "station_no": "sp-o10298",
+        "name": "Dartmouth Dam",
+        "river": "Mitta Mitta River",
+        "capacity_ml": 3856000,
+        "arm": "murray",
+        "volume_ml": 3903306.6,
+        "percent_full": 101.2,
+        "delta_7d_pct": 0.2,
+        "net_7d_mld": 967.3,
+        "timestamp": "2022-10-15T23:45:00.000+10:00",
+        "ts_name": "Harmonised.Provisionalbest.AsStored.1",
+        "trend_12m": [
+          {
+            "label": "Nov",
+            "current_pct": 84.0,
+            "prior_pct": 61.0
+          },
+          {
+            "label": "Dec",
+            "current_pct": 87.3,
+            "prior_pct": 61.9
+          },
+          {
+            "label": "Jan",
+            "current_pct": 90.9,
+            "prior_pct": 62.1
+          },
+          {
+            "label": "Feb",
+            "current_pct": 92.7,
+            "prior_pct": 63.1
+          },
+          {
+            "label": "Mar",
+            "current_pct": 93.1,
+            "prior_pct": 63.5
+          },
+          {
+            "label": "Apr",
+            "current_pct": 93.2,
+            "prior_pct": 63.7
+          },
+          {
+            "label": "May",
+            "current_pct": 93.6,
+            "prior_pct": 63.8
+          },
+          {
+            "label": "Jun",
+            "current_pct": 94.3,
+            "prior_pct": 64.8
+          },
+          {
+            "label": "Jul",
+            "current_pct": 95.2,
+            "prior_pct": 66.7
+          },
+          {
+            "label": "Aug",
+            "current_pct": 97.8,
+            "prior_pct": 72.2
+          },
+          {
+            "label": "Sep",
+            "current_pct": 99.8,
+            "prior_pct": 76.8
+          },
+          {
+            "label": "Oct",
+            "current_pct": 101.0,
+            "prior_pct": 81.3
+          }
+        ]
+      },
+      "hume": {
+        "id": "hume",
+        "station_no": "sp-o10510",
+        "name": "Lake Hume",
+        "river": "River Murray",
+        "capacity_ml": 3005000,
+        "arm": "murray",
+        "volume_ml": 2796142.0,
+        "percent_full": 93.0,
+        "delta_7d_pct": -2.0,
+        "net_7d_mld": -8501.6,
+        "timestamp": "2022-10-13T08:00:00.000+10:00",
+        "ts_name": "ObsPOR.Merged.AsStored.1",
+        "trend_12m": [
+          {
+            "label": "Nov",
+            "current_pct": 98.0,
+            "prior_pct": 79.2
+          },
+          {
+            "label": "Dec",
+            "current_pct": 98.2,
+            "prior_pct": 70.0
+          },
+          {
+            "label": "Jan",
+            "current_pct": 98.8,
+            "prior_pct": 60.3
+          },
+          {
+            "label": "Feb",
+            "current_pct": 97.0,
+            "prior_pct": 55.3
+          },
+          {
+            "label": "Mar",
+            "current_pct": 92.7,
+            "prior_pct": 49.3
+          },
+          {
+            "label": "Apr",
+            "current_pct": 86.7,
+            "prior_pct": 45.0
+          },
+          {
+            "label": "May",
+            "current_pct": 89.5,
+            "prior_pct": 43.5
+          },
+          {
+            "label": "Jun",
+            "current_pct": 94.3,
+            "prior_pct": 49.7
+          },
+          {
+            "label": "Jul",
+            "current_pct": 93.1,
+            "prior_pct": 67.5
+          },
+          {
+            "label": "Aug",
+            "current_pct": 95.8,
+            "prior_pct": 90.5
+          },
+          {
+            "label": "Sep",
+            "current_pct": 96.6,
+            "prior_pct": 96.8
+          },
+          {
+            "label": "Oct",
+            "current_pct": 94.0,
+            "prior_pct": 97.7
+          }
+        ]
+      },
+      "mulwala": {
+        "id": "mulwala",
+        "station_no": "sp-o10814",
+        "name": "Lake Mulwala",
+        "river": "Yarrawonga Weir",
+        "capacity_ml": 117500,
+        "arm": "murray",
+        "volume_ml": 102692.9,
+        "percent_full": 87.4,
+        "delta_7d_pct": -0.7,
+        "net_7d_mld": -110.2,
+        "timestamp": "2022-10-15T23:30:11.000+10:00",
+        "ts_name": "PR02QaQc.Merged.AsStored.1",
+        "trend_12m": [
+          {
+            "label": "Nov",
+            "current_pct": 94.9,
+            "prior_pct": 95.0
+          },
+          {
+            "label": "Dec",
+            "current_pct": 95.9,
+            "prior_pct": 95.6
+          },
+          {
+            "label": "Jan",
+            "current_pct": 97.5,
+            "prior_pct": 96.2
+          },
+          {
+            "label": "Feb",
+            "current_pct": 97.9,
+            "prior_pct": 96.5
+          },
+          {
+            "label": "Mar",
+            "current_pct": 95.5,
+            "prior_pct": 96.4
+          },
+          {
+            "label": "Apr",
+            "current_pct": 97.2,
+            "prior_pct": 95.2
+          },
+          {
+            "label": "May",
+            "current_pct": 63.1,
+            "prior_pct": 93.3
+          },
+          {
+            "label": "Jun",
+            "current_pct": 7.2,
+            "prior_pct": 95.0
+          },
+          {
+            "label": "Jul",
+            "current_pct": 20.7,
+            "prior_pct": 93.4
+          },
+          {
+            "label": "Aug",
+            "current_pct": 84.6,
+            "prior_pct": 93.5
+          },
+          {
+            "label": "Sep",
+            "current_pct": 91.5,
+            "prior_pct": 92.4
+          },
+          {
+            "label": "Oct",
+            "current_pct": 89.5,
+            "prior_pct": 92.9
+          }
+        ]
+      },
+      "buffalo": {
+        "id": "buffalo",
+        "station_no": "sp-o10109",
+        "name": "Lake Buffalo",
+        "river": "Buffalo River",
+        "capacity_ml": 23504,
+        "arm": "ovens",
+        "volume_ml": 18104.0,
+        "percent_full": 77.0,
+        "delta_7d_pct": 13.5,
+        "net_7d_mld": 454.7,
+        "timestamp": "2022-10-15T16:30:05.000+10:00",
+        "ts_name": "DMQaQc.Auto.AsStored.1",
+        "trend_12m": [
+          {
+            "label": "Nov",
+            "current_pct": 85.6,
+            "prior_pct": 88.5
+          },
+          {
+            "label": "Dec",
+            "current_pct": 99.6,
+            "prior_pct": 99.9
+          },
+          {
+            "label": "Jan",
+            "current_pct": 97.0,
+            "prior_pct": 99.3
+          },
+          {
+            "label": "Feb",
+            "current_pct": 79.6,
+            "prior_pct": 85.8
+          },
+          {
+            "label": "Mar",
+            "current_pct": 62.3,
+            "prior_pct": 71.4
+          },
+          {
+            "label": "Apr",
+            "current_pct": 58.1,
+            "prior_pct": 55.8
+          },
+          {
+            "label": "May",
+            "current_pct": 56.5,
+            "prior_pct": 56.7
+          },
+          {
+            "label": "Jun",
+            "current_pct": 56.7,
+            "prior_pct": 60.3
+          },
+          {
+            "label": "Jul",
+            "current_pct": 58.2,
+            "prior_pct": 65.3
+          },
+          {
+            "label": "Aug",
+            "current_pct": 65.3,
+            "prior_pct": 63.0
+          },
+          {
+            "label": "Sep",
+            "current_pct": 65.4,
+            "prior_pct": 63.4
+          },
+          {
+            "label": "Oct",
+            "current_pct": 65.9,
+            "prior_pct": 63.4
+          }
+        ]
+      },
+      "william_hovell": {
+        "id": "william_hovell",
+        "station_no": "sp-o11590",
+        "name": "Lake William Hovell",
+        "river": "King River",
+        "capacity_ml": 13690,
+        "arm": "ovens",
+        "volume_ml": 14480.9,
+        "percent_full": 105.8,
+        "delta_7d_pct": 1.8,
+        "net_7d_mld": 36.1,
+        "timestamp": "2022-10-15T23:30:09.000+10:00",
+        "ts_name": "DMQaQc.Auto.AsStored.1",
+        "trend_12m": [
+          {
+            "label": "Nov",
+            "current_pct": 100.8,
+            "prior_pct": 100.1
+          },
+          {
+            "label": "Dec",
+            "current_pct": 101.0,
+            "prior_pct": 99.6
+          },
+          {
+            "label": "Jan",
+            "current_pct": 100.8,
+            "prior_pct": 94.7
+          },
+          {
+            "label": "Feb",
+            "current_pct": 100.3,
+            "prior_pct": 97.1
+          },
+          {
+            "label": "Mar",
+            "current_pct": 97.3,
+            "prior_pct": 94.2
+          },
+          {
+            "label": "Apr",
+            "current_pct": 88.5,
+            "prior_pct": 86.1
+          },
+          {
+            "label": "May",
+            "current_pct": 90.3,
+            "prior_pct": 76.6
+          },
+          {
+            "label": "Jun",
+            "current_pct": 101.3,
+            "prior_pct": 92.6
+          },
+          {
+            "label": "Jul",
+            "current_pct": 100.0,
+            "prior_pct": 102.1
+          },
+          {
+            "label": "Aug",
+            "current_pct": 102.6,
+            "prior_pct": 101.3
+          },
+          {
+            "label": "Sep",
+            "current_pct": 102.4,
+            "prior_pct": 101.4
+          },
+          {
+            "label": "Oct",
+            "current_pct": 103.3,
+            "prior_pct": 101.0
+          }
+        ]
+      }
+    },
+    "flows": {
+      "jingellic": {
+        "id": "jingellic",
+        "name": "Murray @ Jingellic",
+        "arm": "murray",
+        "station_no": "401201",
+        "flow_mld": 21614.4,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "hinnomunjie": {
+        "id": "hinnomunjie",
+        "name": "Mitta @ Hinnomunjie",
+        "arm": "murray",
+        "station_no": "401203",
+        "flow_mld": 5810.3,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "colemans": {
+        "id": "colemans",
+        "name": "Mitta @ Colemans",
+        "arm": "murray",
+        "station_no": "401211",
+        "flow_mld": 7681.3,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "tallandoon": {
+        "id": "tallandoon",
+        "name": "Mitta @ Tallandoon",
+        "arm": "murray",
+        "station_no": "401204",
+        "flow_mld": 11323.2,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "heywoods": {
+        "id": "heywoods",
+        "name": "Murray @ Heywoods",
+        "arm": "murray",
+        "station_no": "409016",
+        "flow_mld": 28383.1,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "kiewa": {
+        "id": "kiewa",
+        "name": "Kiewa @ Bandiana",
+        "arm": "murray",
+        "station_no": "402205",
+        "flow_mld": 3.1,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "doctors_point": {
+        "id": "doctors_point",
+        "name": "Murray @ Doctors Pt",
+        "arm": "murray",
+        "station_no": "409017",
+        "flow_mld": 42145.1,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "corowa": {
+        "id": "corowa",
+        "name": "Murray @ Corowa",
+        "arm": "murray",
+        "station_no": "409002",
+        "flow_mld": 49066.9,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "yarrawonga_ds": {
+        "id": "yarrawonga_ds",
+        "name": "Murray @ Yarrawonga",
+        "arm": "murray",
+        "station_no": "409025",
+        "flow_mld": 65715.1,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "yarrawonga_ch": {
+        "id": "yarrawonga_ch",
+        "name": "Yarrawonga Main Ch",
+        "arm": "canal",
+        "station_no": "409710",
+        "flow_mld": 1.5,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "mulwala_canal": {
+        "id": "mulwala_canal",
+        "name": "Mulwala Canal (NSW)",
+        "arm": "canal",
+        "station_no": "409026",
+        "flow_mld": null,
+        "timestamp": null,
+        "source": "OFFLINE"
+      },
+      "abbeyard": {
+        "id": "abbeyard",
+        "name": "Buffalo @ Abbeyard",
+        "arm": "ovens",
+        "station_no": "403222",
+        "flow_mld": 4771.3,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "buffalo_ds": {
+        "id": "buffalo_ds",
+        "name": "Buffalo @ Buffalo",
+        "arm": "ovens",
+        "station_no": "403220",
+        "flow_mld": 14795.9,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "cheshunt": {
+        "id": "cheshunt",
+        "name": "King @ Cheshunt",
+        "arm": "ovens",
+        "station_no": "403227",
+        "flow_mld": 6726.7,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "myrtleford": {
+        "id": "myrtleford",
+        "name": "Ovens @ Myrtleford",
+        "arm": "ovens",
+        "station_no": "403210",
+        "flow_mld": 4833.5,
+        "timestamp": "2022-10-13T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "rocky_point": {
+        "id": "rocky_point",
+        "name": "Ovens @ Rocky Point",
+        "arm": "ovens",
+        "station_no": "403230",
+        "flow_mld": 35000.4,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "docker_rd": {
+        "id": "docker_rd",
+        "name": "King @ Docker Rd",
+        "arm": "ovens",
+        "station_no": "403223",
+        "flow_mld": 20121.4,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "peechelba": {
+        "id": "peechelba",
+        "name": "Ovens @ Peechelba",
+        "arm": "ovens",
+        "station_no": "403241",
+        "flow_mld": 43793.4,
+        "timestamp": "2022-10-15T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      }
+    },
+    "heights": {
+      "wangaratta": {
+        "id": "wangaratta",
+        "wmis": "403200",
+        "bom": "403200",
+        "name": "Ovens @ Wangaratta",
+        "cease_to_flow_m": 7.15,
+        "minor_m": 11.9,
+        "moderate_m": 12.4,
+        "major_m": 12.7,
+        "height_m": 12.72,
+        "trend": "0",
+        "timestamp": "2022-10-15 23:45",
+        "source": "BOM KISTERS (Hist)",
+        "history_7d": [
+          {
+            "t": "2022-10-07 00:00",
+            "h": 10.35
+          },
+          {
+            "t": "2022-10-07 02:30",
+            "h": 10.4
+          },
+          {
+            "t": "2022-10-07 05:00",
+            "h": 10.43
+          },
+          {
+            "t": "2022-10-07 07:30",
+            "h": 10.46
+          },
+          {
+            "t": "2022-10-07 10:00",
+            "h": 10.47
+          },
+          {
+            "t": "2022-10-07 12:30",
+            "h": 10.5
+          },
+          {
+            "t": "2022-10-07 15:00",
+            "h": 10.52
+          },
+          {
+            "t": "2022-10-07 17:30",
+            "h": 10.57
+          },
+          {
+            "t": "2022-10-07 20:00",
+            "h": 10.62
+          },
+          {
+            "t": "2022-10-07 22:30",
+            "h": 10.67
+          },
+          {
+            "t": "2022-10-08 01:00",
+            "h": 10.7
+          },
+          {
+            "t": "2022-10-08 03:30",
+            "h": 10.72
+          },
+          {
+            "t": "2022-10-08 06:00",
+            "h": 10.73
+          },
+          {
+            "t": "2022-10-08 08:30",
+            "h": 10.73
+          },
+          {
+            "t": "2022-10-08 11:00",
+            "h": 10.75
+          },
+          {
+            "t": "2022-10-08 13:30",
+            "h": 10.78
+          },
+          {
+            "t": "2022-10-08 16:00",
+            "h": 10.82
+          },
+          {
+            "t": "2022-10-08 18:30",
+            "h": 10.86
+          },
+          {
+            "t": "2022-10-08 21:00",
+            "h": 10.9
+          },
+          {
+            "t": "2022-10-08 23:30",
+            "h": 10.95
+          },
+          {
+            "t": "2022-10-09 02:00",
+            "h": 10.98
+          },
+          {
+            "t": "2022-10-09 04:30",
+            "h": 11.02
+          },
+          {
+            "t": "2022-10-09 07:00",
+            "h": 11.04
+          },
+          {
+            "t": "2022-10-09 09:30",
+            "h": 11.07
+          },
+          {
+            "t": "2022-10-09 12:00",
+            "h": 11.09
+          },
+          {
+            "t": "2022-10-09 14:30",
+            "h": 11.12
+          },
+          {
+            "t": "2022-10-09 17:00",
+            "h": 11.14
+          },
+          {
+            "t": "2022-10-09 19:30",
+            "h": 11.15
+          },
+          {
+            "t": "2022-10-09 22:00",
+            "h": 11.17
+          },
+          {
+            "t": "2022-10-10 00:30",
+            "h": 11.19
+          },
+          {
+            "t": "2022-10-10 03:00",
+            "h": 11.2
+          },
+          {
+            "t": "2022-10-10 05:30",
+            "h": 11.21
+          },
+          {
+            "t": "2022-10-10 08:00",
+            "h": 11.22
+          },
+          {
+            "t": "2022-10-10 10:30",
+            "h": 11.22
+          },
+          {
+            "t": "2022-10-10 13:00",
+            "h": 11.23
+          },
+          {
+            "t": "2022-10-10 15:30",
+            "h": 11.22
+          },
+          {
+            "t": "2022-10-10 18:00",
+            "h": 11.21
+          },
+          {
+            "t": "2022-10-10 20:30",
+            "h": 11.2
+          },
+          {
+            "t": "2022-10-10 23:00",
+            "h": 11.18
+          },
+          {
+            "t": "2022-10-11 01:30",
+            "h": 11.17
+          },
+          {
+            "t": "2022-10-11 04:00",
+            "h": 11.15
+          },
+          {
+            "t": "2022-10-11 06:30",
+            "h": 11.13
+          },
+          {
+            "t": "2022-10-11 09:00",
+            "h": 11.1
+          },
+          {
+            "t": "2022-10-11 11:30",
+            "h": 11.08
+          },
+          {
+            "t": "2022-10-11 14:00",
+            "h": 11.05
+          },
+          {
+            "t": "2022-10-11 16:30",
+            "h": 11.01
+          },
+          {
+            "t": "2022-10-11 19:00",
+            "h": 10.98
+          },
+          {
+            "t": "2022-10-11 21:30",
+            "h": 10.94
+          },
+          {
+            "t": "2022-10-12 00:00",
+            "h": 10.9
+          },
+          {
+            "t": "2022-10-12 02:30",
+            "h": 10.87
+          },
+          {
+            "t": "2022-10-12 05:00",
+            "h": 10.84
+          },
+          {
+            "t": "2022-10-12 07:30",
+            "h": 10.8
+          },
+          {
+            "t": "2022-10-12 10:00",
+            "h": 10.76
+          },
+          {
+            "t": "2022-10-12 12:30",
+            "h": 10.74
+          },
+          {
+            "t": "2022-10-12 15:00",
+            "h": 10.71
+          },
+          {
+            "t": "2022-10-12 17:30",
+            "h": 10.7
+          },
+          {
+            "t": "2022-10-12 20:00",
+            "h": 10.68
+          },
+          {
+            "t": "2022-10-12 22:30",
+            "h": 10.66
+          },
+          {
+            "t": "2022-10-13 01:00",
+            "h": 10.64
+          },
+          {
+            "t": "2022-10-13 03:30",
+            "h": 10.63
+          },
+          {
+            "t": "2022-10-13 06:00",
+            "h": 10.63
+          },
+          {
+            "t": "2022-10-13 08:30",
+            "h": 10.64
+          },
+          {
+            "t": "2022-10-13 11:00",
+            "h": 10.67
+          },
+          {
+            "t": "2022-10-13 13:30",
+            "h": 10.73
+          },
+          {
+            "t": "2022-10-13 16:00",
+            "h": 10.82
+          },
+          {
+            "t": "2022-10-13 18:30",
+            "h": 10.92
+          },
+          {
+            "t": "2022-10-13 21:00",
+            "h": 11.04
+          },
+          {
+            "t": "2022-10-13 23:30",
+            "h": 11.18
+          },
+          {
+            "t": "2022-10-14 02:00",
+            "h": 11.3
+          },
+          {
+            "t": "2022-10-14 04:30",
+            "h": 11.42
+          },
+          {
+            "t": "2022-10-14 07:00",
+            "h": 11.54
+          },
+          {
+            "t": "2022-10-14 09:30",
+            "h": 11.66
+          },
+          {
+            "t": "2022-10-14 12:00",
+            "h": 11.82
+          },
+          {
+            "t": "2022-10-14 14:30",
+            "h": 12.13
+          },
+          {
+            "t": "2022-10-14 17:00",
+            "h": 12.56
+          },
+          {
+            "t": "2022-10-14 19:30",
+            "h": 12.73
+          },
+          {
+            "t": "2022-10-14 22:00",
+            "h": 12.76
+          },
+          {
+            "t": "2022-10-15 00:30",
+            "h": 12.78
+          },
+          {
+            "t": "2022-10-15 03:00",
+            "h": 12.77
+          },
+          {
+            "t": "2022-10-15 05:30",
+            "h": 12.77
+          },
+          {
+            "t": "2022-10-15 08:00",
+            "h": 12.76
+          },
+          {
+            "t": "2022-10-15 10:30",
+            "h": 12.76
+          },
+          {
+            "t": "2022-10-15 13:00",
+            "h": 12.75
+          },
+          {
+            "t": "2022-10-15 15:30",
+            "h": 12.74
+          },
+          {
+            "t": "2022-10-15 18:00",
+            "h": 12.74
+          },
+          {
+            "t": "2022-10-15 20:30",
+            "h": 12.73
+          },
+          {
+            "t": "2022-10-15 23:00",
+            "h": 12.72
+          },
+          {
+            "t": "2022-10-15 23:45",
+            "h": 12.72
+          }
+        ]
+      }
+    }
+  },
+  "dry_summer": {
+    "label": "Dry Summer \u00b7 Feb 2020",
+    "snapshot_date": "2020-02-15",
+    "storages": {
+      "dartmouth": {
+        "id": "dartmouth",
+        "station_no": "sp-o10298",
+        "name": "Dartmouth Dam",
+        "river": "Mitta Mitta River",
+        "capacity_ml": 3856000,
+        "arm": "murray",
+        "volume_ml": 1822750.1,
+        "percent_full": 47.3,
+        "delta_7d_pct": -0.7,
+        "net_7d_mld": -3829.8,
+        "timestamp": "2020-02-16T23:45:00.000+10:00",
+        "ts_name": "Harmonised.Provisionalbest.AsStored.1",
+        "trend_12m": [
+          {
+            "label": "Mar",
+            "current_pct": 63.4,
+            "prior_pct": 88.8
+          },
+          {
+            "label": "Apr",
+            "current_pct": 63.4,
+            "prior_pct": 88.6
+          },
+          {
+            "label": "May",
+            "current_pct": 63.9,
+            "prior_pct": 88.6
+          },
+          {
+            "label": "Jun",
+            "current_pct": 64.3,
+            "prior_pct": 88.5
+          },
+          {
+            "label": "Jul",
+            "current_pct": 62.9,
+            "prior_pct": 89.0
+          },
+          {
+            "label": "Aug",
+            "current_pct": 60.4,
+            "prior_pct": 89.5
+          },
+          {
+            "label": "Sep",
+            "current_pct": 58.7,
+            "prior_pct": 87.7
+          },
+          {
+            "label": "Oct",
+            "current_pct": 56.5,
+            "prior_pct": 83.0
+          },
+          {
+            "label": "Nov",
+            "current_pct": 54.6,
+            "prior_pct": 77.5
+          },
+          {
+            "label": "Dec",
+            "current_pct": 53.3,
+            "prior_pct": 72.6
+          },
+          {
+            "label": "Jan",
+            "current_pct": 50.4,
+            "prior_pct": 70.1
+          },
+          {
+            "label": "Feb",
+            "current_pct": 47.9,
+            "prior_pct": 65.0
+          }
+        ]
+      },
+      "hume": {
+        "id": "hume",
+        "station_no": "sp-o10510",
+        "name": "Lake Hume",
+        "river": "River Murray",
+        "capacity_ml": 3005000,
+        "arm": "murray",
+        "volume_ml": 538059.0,
+        "percent_full": 17.9,
+        "delta_7d_pct": -0.9,
+        "net_7d_mld": -3803.1,
+        "timestamp": "2020-02-13T08:00:00.000+10:00",
+        "ts_name": "ObsPOR.Merged.AsStored.1",
+        "trend_12m": [
+          {
+            "label": "Mar",
+            "current_pct": 22.9,
+            "prior_pct": 45.9
+          },
+          {
+            "label": "Apr",
+            "current_pct": 18.5,
+            "prior_pct": 35.3
+          },
+          {
+            "label": "May",
+            "current_pct": 13.5,
+            "prior_pct": 32.4
+          },
+          {
+            "label": "Jun",
+            "current_pct": 20.1,
+            "prior_pct": 37.4
+          },
+          {
+            "label": "Jul",
+            "current_pct": 28.6,
+            "prior_pct": 45.8
+          },
+          {
+            "label": "Aug",
+            "current_pct": 39.0,
+            "prior_pct": 48.0
+          },
+          {
+            "label": "Sep",
+            "current_pct": 42.4,
+            "prior_pct": 52.5
+          },
+          {
+            "label": "Oct",
+            "current_pct": 40.2,
+            "prior_pct": 49.9
+          },
+          {
+            "label": "Nov",
+            "current_pct": 36.6,
+            "prior_pct": 45.9
+          },
+          {
+            "label": "Dec",
+            "current_pct": 30.1,
+            "prior_pct": 41.0
+          },
+          {
+            "label": "Jan",
+            "current_pct": 21.8,
+            "prior_pct": 35.4
+          },
+          {
+            "label": "Feb",
+            "current_pct": 18.5,
+            "prior_pct": 29.7
+          }
+        ]
+      },
+      "mulwala": {
+        "id": "mulwala",
+        "station_no": "sp-o10814",
+        "name": "Lake Mulwala",
+        "river": "Yarrawonga Weir",
+        "capacity_ml": 117500,
+        "arm": "murray",
+        "volume_ml": 110436.5,
+        "percent_full": 94.0,
+        "delta_7d_pct": -1.2,
+        "net_7d_mld": -193.8,
+        "timestamp": "2020-02-16T23:46:14.000+10:00",
+        "ts_name": "PR02QaQc.Merged.AsStored.1",
+        "trend_12m": [
+          {
+            "label": "Mar",
+            "current_pct": 93.7,
+            "prior_pct": 95.7
+          },
+          {
+            "label": "Apr",
+            "current_pct": 95.3,
+            "prior_pct": 94.2
+          },
+          {
+            "label": "May",
+            "current_pct": 95.2,
+            "prior_pct": 71.9
+          },
+          {
+            "label": "Jun",
+            "current_pct": 94.4,
+            "prior_pct": 26.8
+          },
+          {
+            "label": "Jul",
+            "current_pct": 93.7,
+            "prior_pct": 51.6
+          },
+          {
+            "label": "Aug",
+            "current_pct": 94.3,
+            "prior_pct": 91.2
+          },
+          {
+            "label": "Sep",
+            "current_pct": 94.3,
+            "prior_pct": 94.2
+          },
+          {
+            "label": "Oct",
+            "current_pct": 93.4,
+            "prior_pct": 94.3
+          },
+          {
+            "label": "Nov",
+            "current_pct": 92.1,
+            "prior_pct": 95.0
+          },
+          {
+            "label": "Dec",
+            "current_pct": 94.1,
+            "prior_pct": 96.1
+          },
+          {
+            "label": "Jan",
+            "current_pct": 95.6,
+            "prior_pct": 96.9
+          },
+          {
+            "label": "Feb",
+            "current_pct": 94.1,
+            "prior_pct": 95.3
+          }
+        ]
+      },
+      "buffalo": {
+        "id": "buffalo",
+        "station_no": "sp-o10109",
+        "name": "Lake Buffalo",
+        "river": "Buffalo River",
+        "capacity_ml": 23504,
+        "arm": "ovens",
+        "volume_ml": 16852.2,
+        "percent_full": 71.7,
+        "delta_7d_pct": -2.1,
+        "net_7d_mld": -69.6,
+        "timestamp": "2020-02-16T08:00:01.000+10:00",
+        "ts_name": "PR02QaQc.Merged.AsStored.1",
+        "trend_12m": [
+          {
+            "label": "Mar",
+            "current_pct": 58.5,
+            "prior_pct": 62.0
+          },
+          {
+            "label": "Apr",
+            "current_pct": 50.5,
+            "prior_pct": 54.0
+          },
+          {
+            "label": "May",
+            "current_pct": 54.0,
+            "prior_pct": 56.9
+          },
+          {
+            "label": "Jun",
+            "current_pct": 59.3,
+            "prior_pct": 59.0
+          },
+          {
+            "label": "Jul",
+            "current_pct": 61.6,
+            "prior_pct": 59.6
+          },
+          {
+            "label": "Aug",
+            "current_pct": 61.9,
+            "prior_pct": 63.0
+          },
+          {
+            "label": "Sep",
+            "current_pct": 78.2,
+            "prior_pct": 75.1
+          },
+          {
+            "label": "Oct",
+            "current_pct": 98.8,
+            "prior_pct": 99.6
+          },
+          {
+            "label": "Nov",
+            "current_pct": 99.7,
+            "prior_pct": 100.0
+          },
+          {
+            "label": "Dec",
+            "current_pct": 98.1,
+            "prior_pct": 99.9
+          },
+          {
+            "label": "Jan",
+            "current_pct": 82.0,
+            "prior_pct": 91.0
+          },
+          {
+            "label": "Feb",
+            "current_pct": 73.7,
+            "prior_pct": 74.5
+          }
+        ]
+      },
+      "william_hovell": {
+        "id": "william_hovell",
+        "station_no": "sp-o11590",
+        "name": "Lake William Hovell",
+        "river": "King River",
+        "capacity_ml": 13690,
+        "arm": "ovens",
+        "volume_ml": 9317.7,
+        "percent_full": 68.1,
+        "delta_7d_pct": -4.1,
+        "net_7d_mld": -79.5,
+        "timestamp": "2020-02-16T23:31:04.000+10:00",
+        "ts_name": "DMQaQc.Auto.AsStored.1",
+        "trend_12m": [
+          {
+            "label": "Mar",
+            "current_pct": 60.6,
+            "prior_pct": 72.0
+          },
+          {
+            "label": "Apr",
+            "current_pct": 44.5,
+            "prior_pct": 55.4
+          },
+          {
+            "label": "May",
+            "current_pct": 39.2,
+            "prior_pct": 48.6
+          },
+          {
+            "label": "Jun",
+            "current_pct": 81.4,
+            "prior_pct": 69.8
+          },
+          {
+            "label": "Jul",
+            "current_pct": 100.9,
+            "prior_pct": 100.2
+          },
+          {
+            "label": "Aug",
+            "current_pct": 100.8,
+            "prior_pct": 101.7
+          },
+          {
+            "label": "Sep",
+            "current_pct": 100.5,
+            "prior_pct": 100.6
+          },
+          {
+            "label": "Oct",
+            "current_pct": 99.7,
+            "prior_pct": 99.9
+          },
+          {
+            "label": "Nov",
+            "current_pct": 100.3,
+            "prior_pct": 99.8
+          },
+          {
+            "label": "Dec",
+            "current_pct": 97.8,
+            "prior_pct": 100.1
+          },
+          {
+            "label": "Jan",
+            "current_pct": 82.6,
+            "prior_pct": 94.6
+          },
+          {
+            "label": "Feb",
+            "current_pct": 72.2,
+            "prior_pct": 79.6
+          }
+        ]
+      }
+    },
+    "flows": {
+      "jingellic": {
+        "id": "jingellic",
+        "name": "Murray @ Jingellic",
+        "arm": "murray",
+        "station_no": "401201",
+        "flow_mld": 5484.2,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "hinnomunjie": {
+        "id": "hinnomunjie",
+        "name": "Mitta @ Hinnomunjie",
+        "arm": "murray",
+        "station_no": "401203",
+        "flow_mld": 456.6,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "colemans": {
+        "id": "colemans",
+        "name": "Mitta @ Colemans",
+        "arm": "murray",
+        "station_no": "401211",
+        "flow_mld": 3434.8,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "tallandoon": {
+        "id": "tallandoon",
+        "name": "Mitta @ Tallandoon",
+        "arm": "murray",
+        "station_no": "401204",
+        "flow_mld": 3683.3,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "heywoods": {
+        "id": "heywoods",
+        "name": "Murray @ Heywoods",
+        "arm": "murray",
+        "station_no": "409016",
+        "flow_mld": 9193.7,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "kiewa": {
+        "id": "kiewa",
+        "name": "Kiewa @ Bandiana",
+        "arm": "murray",
+        "station_no": "402205",
+        "flow_mld": 512.1,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "doctors_point": {
+        "id": "doctors_point",
+        "name": "Murray @ Doctors Pt",
+        "arm": "murray",
+        "station_no": "409017",
+        "flow_mld": 10266.7,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "corowa": {
+        "id": "corowa",
+        "name": "Murray @ Corowa",
+        "arm": "murray",
+        "station_no": "409002",
+        "flow_mld": 9742.7,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "yarrawonga_ds": {
+        "id": "yarrawonga_ds",
+        "name": "Murray @ Yarrawonga",
+        "arm": "murray",
+        "station_no": "409025",
+        "flow_mld": 8408.7,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "yarrawonga_ch": {
+        "id": "yarrawonga_ch",
+        "name": "Yarrawonga Main Ch",
+        "arm": "canal",
+        "station_no": "409710",
+        "flow_mld": 69.4,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "mulwala_canal": {
+        "id": "mulwala_canal",
+        "name": "Mulwala Canal (NSW)",
+        "arm": "canal",
+        "station_no": "409026",
+        "flow_mld": null,
+        "timestamp": null,
+        "source": "OFFLINE"
+      },
+      "abbeyard": {
+        "id": "abbeyard",
+        "name": "Buffalo @ Abbeyard",
+        "arm": "ovens",
+        "station_no": "403222",
+        "flow_mld": 62.7,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "buffalo_ds": {
+        "id": "buffalo_ds",
+        "name": "Buffalo @ Buffalo",
+        "arm": "ovens",
+        "station_no": "403220",
+        "flow_mld": 156.6,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "cheshunt": {
+        "id": "cheshunt",
+        "name": "King @ Cheshunt",
+        "arm": "ovens",
+        "station_no": "403227",
+        "flow_mld": 105.1,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "myrtleford": {
+        "id": "myrtleford",
+        "name": "Ovens @ Myrtleford",
+        "arm": "ovens",
+        "station_no": "403210",
+        "flow_mld": 237.6,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "rocky_point": {
+        "id": "rocky_point",
+        "name": "Ovens @ Rocky Point",
+        "arm": "ovens",
+        "station_no": "403230",
+        "flow_mld": 371.0,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "docker_rd": {
+        "id": "docker_rd",
+        "name": "King @ Docker Rd",
+        "arm": "ovens",
+        "station_no": "403223",
+        "flow_mld": 57.4,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      },
+      "peechelba": {
+        "id": "peechelba",
+        "name": "Ovens @ Peechelba",
+        "arm": "ovens",
+        "station_no": "403241",
+        "flow_mld": 242.6,
+        "timestamp": "2020-02-16T00:00:00.000+10:00",
+        "source": "BOM KISTERS (Hist)"
+      }
+    },
+    "heights": {
+      "wangaratta": {
+        "id": "wangaratta",
+        "wmis": "403200",
+        "bom": "403200",
+        "name": "Ovens @ Wangaratta",
+        "cease_to_flow_m": 7.15,
+        "minor_m": 11.9,
+        "moderate_m": 12.4,
+        "major_m": 12.7,
+        "height_m": 7.87,
+        "trend": "0",
+        "timestamp": "2020-02-16 23:45",
+        "source": "BOM KISTERS (Hist)",
+        "history_7d": [
+          {
+            "t": "2020-02-08 00:00",
+            "h": 7.74
+          },
+          {
+            "t": "2020-02-08 02:30",
+            "h": 7.74
+          },
+          {
+            "t": "2020-02-08 05:00",
+            "h": 7.74
+          },
+          {
+            "t": "2020-02-08 07:30",
+            "h": 7.74
+          },
+          {
+            "t": "2020-02-08 10:00",
+            "h": 7.74
+          },
+          {
+            "t": "2020-02-08 12:30",
+            "h": 7.75
+          },
+          {
+            "t": "2020-02-08 15:00",
+            "h": 7.75
+          },
+          {
+            "t": "2020-02-08 17:30",
+            "h": 7.75
+          },
+          {
+            "t": "2020-02-08 20:00",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-08 22:30",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-09 01:00",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-09 03:30",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-09 06:00",
+            "h": 7.75
+          },
+          {
+            "t": "2020-02-09 08:30",
+            "h": 7.75
+          },
+          {
+            "t": "2020-02-09 11:00",
+            "h": 7.75
+          },
+          {
+            "t": "2020-02-09 13:30",
+            "h": 7.75
+          },
+          {
+            "t": "2020-02-09 16:00",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-09 18:30",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-09 21:00",
+            "h": 7.77
+          },
+          {
+            "t": "2020-02-09 23:30",
+            "h": 7.77
+          },
+          {
+            "t": "2020-02-10 02:00",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-10 04:30",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-10 07:00",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-10 09:30",
+            "h": 7.75
+          },
+          {
+            "t": "2020-02-10 12:00",
+            "h": 7.75
+          },
+          {
+            "t": "2020-02-10 14:30",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-10 17:00",
+            "h": 7.76
+          },
+          {
+            "t": "2020-02-10 19:30",
+            "h": 7.78
+          },
+          {
+            "t": "2020-02-10 22:00",
+            "h": 7.78
+          },
+          {
+            "t": "2020-02-11 00:30",
+            "h": 7.78
+          },
+          {
+            "t": "2020-02-11 03:00",
+            "h": 7.79
+          },
+          {
+            "t": "2020-02-11 05:30",
+            "h": 7.79
+          },
+          {
+            "t": "2020-02-11 08:00",
+            "h": 7.79
+          },
+          {
+            "t": "2020-02-11 10:30",
+            "h": 7.79
+          },
+          {
+            "t": "2020-02-11 13:00",
+            "h": 7.8
+          },
+          {
+            "t": "2020-02-11 15:30",
+            "h": 7.8
+          },
+          {
+            "t": "2020-02-11 18:00",
+            "h": 7.81
+          },
+          {
+            "t": "2020-02-11 20:30",
+            "h": 7.81
+          },
+          {
+            "t": "2020-02-11 23:00",
+            "h": 7.81
+          },
+          {
+            "t": "2020-02-12 01:30",
+            "h": 7.82
+          },
+          {
+            "t": "2020-02-12 04:00",
+            "h": 7.82
+          },
+          {
+            "t": "2020-02-12 06:30",
+            "h": 7.82
+          },
+          {
+            "t": "2020-02-12 09:00",
+            "h": 7.82
+          },
+          {
+            "t": "2020-02-12 11:30",
+            "h": 7.82
+          },
+          {
+            "t": "2020-02-12 14:00",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-12 16:30",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-12 19:00",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-12 21:30",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-13 00:00",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-13 02:30",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-13 05:00",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-13 07:30",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-13 10:00",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-13 12:30",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-13 15:00",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-13 17:30",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-13 20:00",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-13 22:30",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-14 01:00",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-14 03:30",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-14 06:00",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-14 08:30",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-14 11:00",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-14 13:30",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-14 16:00",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-14 18:30",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-14 21:00",
+            "h": 7.85
+          },
+          {
+            "t": "2020-02-14 23:30",
+            "h": 7.85
+          },
+          {
+            "t": "2020-02-15 02:00",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-15 04:30",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-15 07:00",
+            "h": 7.84
+          },
+          {
+            "t": "2020-02-15 09:30",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-15 12:00",
+            "h": 7.82
+          },
+          {
+            "t": "2020-02-15 14:30",
+            "h": 7.82
+          },
+          {
+            "t": "2020-02-15 17:00",
+            "h": 7.82
+          },
+          {
+            "t": "2020-02-15 19:30",
+            "h": 7.82
+          },
+          {
+            "t": "2020-02-15 22:00",
+            "h": 7.82
+          },
+          {
+            "t": "2020-02-16 00:30",
+            "h": 7.81
+          },
+          {
+            "t": "2020-02-16 03:00",
+            "h": 7.81
+          },
+          {
+            "t": "2020-02-16 05:30",
+            "h": 7.81
+          },
+          {
+            "t": "2020-02-16 08:00",
+            "h": 7.8
+          },
+          {
+            "t": "2020-02-16 10:30",
+            "h": 7.8
+          },
+          {
+            "t": "2020-02-16 13:00",
+            "h": 7.8
+          },
+          {
+            "t": "2020-02-16 15:30",
+            "h": 7.8
+          },
+          {
+            "t": "2020-02-16 18:00",
+            "h": 7.83
+          },
+          {
+            "t": "2020-02-16 20:30",
+            "h": 7.86
+          },
+          {
+            "t": "2020-02-16 23:00",
+            "h": 7.88
+          },
+          {
+            "t": "2020-02-16 23:45",
+            "h": 7.87
+          }
+        ]
+      }
+    }
+  }
+}
