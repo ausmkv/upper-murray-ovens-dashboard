@@ -615,9 +615,9 @@
       const jing = DATA.flows.jingellic?.flow_mld || 0;
       const tall = DATA.flows.tallandoon?.flow_mld || 0;
       const peec = DATA.flows.peechelba?.flow_mld || 0;
-      const _humeIn = (data.flows.jingellic?.flow_mld || 0) + (data.flows.tallandoon?.flow_mld || 0);
-      const _kiewaIn = data.flows.kiewa?.flow_mld || 0;
-      const _ovensIn = data.flows.peechelba?.flow_mld || 0;
+      const _humeIn = (DATA.flows.jingellic?.flow_mld || 0) + (DATA.flows.tallandoon?.flow_mld || 0);
+      const _kiewaIn = DATA.flows.kiewa?.flow_mld || 0;
+      const _ovensIn = DATA.flows.peechelba?.flow_mld || 0;
       const _sysIn = _humeIn + _kiewaIn + _ovensIn;
       document.getElementById("kpi-inflow-val").textContent = Math.round(_sysIn).toLocaleString();
       document.getElementById("kpi-inflow-sub").textContent = `Hume ${Math.round(_humeIn).toLocaleString()} · Kiewa ${Math.round(_kiewaIn).toLocaleString()} · Ovens ${Math.round(_ovensIn).toLocaleString()}`;
