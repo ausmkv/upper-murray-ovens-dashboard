@@ -354,13 +354,17 @@ def main():
                 hist.append({"t": cur_t_fmt, "h": round(cur_h, 2)})
             elif cur_t_fmt == hist[-1]["t"]:
                 hist[-1]["h"] = round(cur_h, 2)
-        calc_trend = "0"
-        if len(hist) >= 2:
-            diff = hist[-1]["h"] - hist[-2]["h"]
-            if diff >= 0.01:
-                calc_trend = "+1"
-            elif diff <= -0.01:
-                calc_trend = "-1"
+        native_t = rec.get("trend") if rec else None
+        if native_t in ("+", "-", "0"):
+            calc_trend = native_t
+        else:
+            calc_trend = "0"
+            if len(hist) >= 2:
+                diff = hist[-1]["h"] - hist[-2]["h"]
+                if diff >= 0.01:
+                    calc_trend = "+"
+                elif diff <= -0.01:
+                    calc_trend = "-"
         heights[h["id"]] = {
             **h,
             "height_m": cur_h,

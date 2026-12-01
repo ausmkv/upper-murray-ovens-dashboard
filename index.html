@@ -396,6 +396,7 @@
       document.getElementById("insp-cap").textContent = `of ${fmtGL(s.capacity_ml)}`;
       const pctEl = document.getElementById("insp-pct");
       pctEl.className = "text-base font-bold text-sky-400 mt-0.5";
+      document.getElementById("insp-vol").className = "text-base font-bold text-white mt-0.5";
       pctEl.textContent = `${s.percent_full.toFixed(1)}%`;
       document.getElementById("insp-in-val").className = "text-sm font-bold text-emerald-400 mt-0.5";
       document.getElementById("insp-out-val").className = "text-sm font-bold text-sky-300 mt-0.5";
@@ -500,7 +501,7 @@
       const st = floodStatus(h);
       const diff = h.height_m != null ? (h.height_m - h.minor_m) : null;
       const headroom = diff == null ? "—" : (diff >= 0 ? `+${diff.toFixed(2)} m above Minor` : `${Math.abs(diff).toFixed(2)} m below Minor`);
-      const trendTxt = h.trend === "1" ? "Rising ↑" : h.trend === "-1" ? "Falling ↓" : "Steady →";
+      const trendTxt = h.trend === "1" ? "Rising ↑" : (h.trend === "-" || h.trend === "-1") ? "Falling ↓" : "Steady →";
 
       document.getElementById("insp-cat").textContent = "RIVER HEIGHT & FLOOD MONITOR";
       document.getElementById("insp-vol-lbl").textContent = "Current River Height";
@@ -510,6 +511,7 @@
       document.getElementById("insp-bom-pill").textContent = `WMIS ${h.wmis} · ${(h.timestamp || "").slice(0, 16).replace("T", " ")}`;
       document.getElementById("insp-title").textContent = h.name;
       document.getElementById("insp-desc").textContent = `Confluence of the Ovens and King rivers. Cease-to-flow ${h.cease_to_flow_m} m; BOM Minor Flood ${h.minor_m} m.`;
+      document.getElementById("insp-vol").className = `text-base font-bold ${st.badgeCls} mt-0.5`;
       document.getElementById("insp-vol").textContent = h.height_m != null ? `${h.height_m.toFixed(2)} m` : "—";
       document.getElementById("insp-cap").textContent = trendTxt;
       const pctEl = document.getElementById("insp-pct");
