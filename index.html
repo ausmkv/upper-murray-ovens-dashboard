@@ -16,6 +16,10 @@
       background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
       background-size: 20px 20px;
     }
+  
+    svg path[class*="flow"] {
+      transition: stroke-width 0.4s ease, opacity 0.4s ease;
+    }
   </style>
 </head>
 <body class="bg-[#060b16] text-slate-100 min-h-screen flex flex-col font-sans antialiased">
@@ -287,6 +291,62 @@
     let LIVE_DATA = null;
     let SCENARIOS = null;
     let CURRENT_MODE = "live";
+    function applyFlowAnimations() {
+      if (!DATA || !DATA.flows) return;
+      const svg = document.querySelector("svg");
+      if (!svg) return;
+
+      // Map gauge display keywords to live flow_mld values
+      const gaugeVals = Object.values(DATA.flows).map(g => ({
+        key: g.name.split("@").pop().trim().toLowerCase(),
+        val: g.flow_mld,
+      }));
+
+      // Locate each flow pill on the SVG by its rendered text
+      const pills = [];
+      svg.querySelectorAll("text").forEach(t => {
+        const txt = (t.textContent || "").toLowerCase();
+        if (!txt.includes("ml/d") && !txt.includes("offline")) return;
+        const match = gaugeVals.find(g => txt.includes(g.key.split(" ")[0]));
+        if (!match) return;
+        try {
+          const b = t.getBBox();
+          pills.push({ cx: b.x + b.width / 2, cy: b.y + b.height / 2, val: match.val });
+        } catch (_) {}
+      });
+      if (!pills.length) return;
+
+      // Scale each animated river path logarithmically by its nearest gauge
+      const logMin = Math.log10(20);     // ~20 ML/d floor
+      const logMax = Math.log10(60000);  // ~60,000 ML/d flood ceiling
+
+      svg.querySelectorAll('path[class*="flow"]').forEach(path => {
+        try {
+          const b = path.getBBox();
+          const px = b.x + b.width / 2, py = b.y + b.height / 2;
+          let nearest = pills[0], bestD = Infinity;
+          for (const p of pills) {
+            const d = Math.hypot(p.cx - px, p.cy - py);
+            if (d < bestD) { bestD = d; nearest = p; }
+          }
+          const flow = nearest.val;
+          if (flow == null || flow <= 5) {
+            path.style.strokeWidth = "2px";
+            path.style.opacity = "0.25";
+            path.style.animationPlayState = "paused";
+            path.style.filter = "none";
+          } else {
+            const norm = Math.max(0, Math.min(1, (Math.log10(flow + 1) - logMin) / (logMax - logMin)));
+            path.style.strokeWidth = (2.4 + norm * 5.2).toFixed(1) + "px";
+            path.style.animationDuration = (4.8 - norm * 4.3).toFixed(2) + "s";
+            path.style.animationPlayState = "running";
+            path.style.opacity = (0.50 + norm * 0.50).toFixed(2);
+            path.style.filter = flow >= 20000 ? "drop-shadow(0 0 4px rgba(56,189,248,0.65))" : "none";
+          }
+        } catch (_) {}
+      });
+    }
+
 
     async function ensureScenarios() {
       if (SCENARIOS) return SCENARIOS;
@@ -316,6 +376,7 @@
       DATA = (mode === "live") ? LIVE_DATA : SCENARIOS[mode];
       if (DATA) {
         renderAll();
+      applyFlowAnimations();
         const badge = document.getElementById("status-badge");
         if (badge && mode !== "live") {
           badge.textContent = `• Historical Snapshot · ${DATA.label}`;
@@ -687,11 +748,13 @@
         DATA = window.__EMBEDDED_MURRAY_DATA__;
         document.getElementById("hdr-actions").classList.add("hidden");
         renderAll();
+      applyFlowAnimations();
         return;
       }
       const res = await fetch(`murray_ovens_data.json?t=${Date.now()}`);
       LIVE_DATA = await res.json(); DATA = LIVE_DATA; CURRENT_MODE = "live";
       renderAll();
+      applyFlowAnimations();
     }
 
     document.getElementById("btn-refresh").onclick = loadData;
