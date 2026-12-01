@@ -92,8 +92,8 @@
 
       <div class="bg-[#0c1322] border border-slate-800/90 rounded-xl px-4 py-3 flex flex-col justify-between">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Hume &amp; Upper Inflows</span>
-          <span class="text-[11px] font-medium text-emerald-400">Alpine Headwaters</span>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">System Inflows</span>
+          <span class="text-[11px] font-medium text-emerald-400">Murray · Kiewa · Ovens</span>
         </div>
         <div class="flex items-baseline gap-1.5 mt-1">
           <span id="kpi-inflow-val" class="text-2xl 2xl:text-3xl font-bold text-white">—</span>
@@ -615,8 +615,12 @@
       const jing = DATA.flows.jingellic?.flow_mld || 0;
       const tall = DATA.flows.tallandoon?.flow_mld || 0;
       const peec = DATA.flows.peechelba?.flow_mld || 0;
-      document.getElementById("kpi-inflow-val").textContent = Math.round(jing + tall).toLocaleString();
-      document.getElementById("kpi-inflow-sub").textContent = `Jing ${Math.round(jing).toLocaleString()} · Tall ${Math.round(tall).toLocaleString()} · Peechelba ${Math.round(peec).toLocaleString()}`;
+      const _humeIn = (data.flows.jingellic?.flow_mld || 0) + (data.flows.tallandoon?.flow_mld || 0);
+      const _kiewaIn = data.flows.kiewa?.flow_mld || 0;
+      const _ovensIn = data.flows.peechelba?.flow_mld || 0;
+      const _sysIn = _humeIn + _kiewaIn + _ovensIn;
+      document.getElementById("kpi-inflow-val").textContent = Math.round(_sysIn).toLocaleString();
+      document.getElementById("kpi-inflow-sub").textContent = `Hume ${Math.round(_humeIn).toLocaleString()} · Kiewa ${Math.round(_kiewaIn).toLocaleString()} · Ovens ${Math.round(_ovensIn).toLocaleString()}`;
 
       const yds = DATA.flows.yarrawonga_ds?.flow_mld;
       const ych = DATA.flows.yarrawonga_ch?.flow_mld;
